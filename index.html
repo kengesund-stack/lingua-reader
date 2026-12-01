@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LINGUA — 語学リーダー</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#222;--sub:#777;--bar:rgba(255,255,255,.96);--line:rgba(0,0,0,.1);--acc:#2f6fed;--panel:#fff;--chip:rgba(0,0,0,.05)}
+[data-theme=sepia]{--bg:#f3e9d2;--fg:#4a3b27;--sub:#8a7757;--bar:rgba(248,240,220,.97);--line:rgba(74,59,39,.18);--acc:#a0522d;--panel:#f8f0dc;--chip:rgba(74,59,39,.08)}
+[data-theme=gray]{--bg:#4a4a4f;--fg:#e8e8ea;--sub:#a9a9b0;--bar:rgba(58,58,63,.97);--line:rgba(255,255,255,.16);--acc:#8ab4ff;--panel:#3a3a3f;--chip:rgba(255,255,255,.09)}
+[data-theme=dark]{--bg:#16181d;--fg:#cfd3da;--sub:#8b92a0;--bar:rgba(30,33,40,.97);--line:rgba(255,255,255,.12);--acc:#7aa7ff;--panel:#1e2128;--chip:rgba(255,255,255,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hidden{display:none!important}
+
+/* 本棚 */
+#home{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);overflow:hidden}
+#home.over{outline:3px dashed var(--acc);outline-offset:-8px}
+#lib-h{display:flex;align-items:center;gap:4px;padding:8px 8px 2px 16px}
+#lib-h h1{flex:1;margin:0;font-size:26px;letter-spacing:.02em}
+#l-tools{display:flex;gap:8px;padding:6px 14px 0}
+#l-q{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:14px}
+#l-sort{padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:13px;max-width:44%}
+#l-dir{width:38px;border-radius:10px;background:var(--chip);font-size:16px}
+#l-chips{display:flex;gap:8px;padding:10px 14px 6px;overflow-x:auto;scrollbar-width:none;flex:none}
+#l-chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;background:var(--chip);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--acc);color:#fff;font-weight:600}
+.chip small{opacity:.7;margin-left:4px}
+#l-colbar{display:flex;gap:8px;padding:4px 14px 6px;align-items:center}
+#l-colbar input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:14px}
+#l-colbar button{padding:9px 12px;border-radius:10px;background:var(--chip);font-size:13px;white-space:nowrap}
+#l-colbar button.danger{color:#d33}
+#l-body{flex:1;overflow:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 12px;padding:10px 14px}
+.card{cursor:pointer;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cv{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.28);background:var(--chip)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.cv.ph{display:flex;align-items:center;justify-content:center;padding:10px;color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:1.4;word-break:break-all}
+.bdg{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;font-size:10px;padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.bdg.fin{background:rgba(48,160,88,.9)}
+.more{position:absolute;right:4px;bottom:2px;color:#fff;font-size:20px;line-height:1;padding:4px 7px;text-shadow:0 0 4px rgba(0,0,0,.8)}
+.card .t{margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .a{margin-top:2px;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows{padding:4px 0}
+.row{display:flex;gap:12px;padding:10px 16px;align-items:center;cursor:pointer;border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.row .cv{width:46px;flex:none}
+.row .info{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .a,.row .s{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .more{position:static;color:var(--sub);text-shadow:none;font-size:22px}
+.pbar{height:3px;background:var(--chip);border-radius:2px;margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.cont{display:flex;gap:14px;margin:8px 14px 6px;padding:14px;border-radius:16px;background:var(--chip);cursor:pointer;align-items:center}
+.cont .cv{width:78px;flex:none}
+.cont .info{flex:1;min-width:0}
+.cont small{color:var(--sub);font-size:11px;font-weight:700;letter-spacing:.06em}
+.cont .t{font-size:16px;font-weight:700;margin:4px 0 2px;line-height:1.35}
+.cont .a{font-size:12px;color:var(--sub)}
+.libempty{padding:60px 28px;text-align:center;color:var(--sub);font-size:14px;line-height:1.9;display:flex;flex-direction:column;align-items:center;gap:16px}
+#l-foot{padding:8px 16px calc(env(safe-area-inset-bottom) + 10px);font-size:11px;color:var(--sub);text-align:center;line-height:1.6;border-top:1px solid var(--line)}
+#bs-back{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:21}
+#bsheet,#xsheet{position:fixed;left:0;right:0;bottom:0;z-index:22;background:var(--panel);color:var(--fg);border-radius:20px 20px 0 0;max-height:88%;overflow:auto;
+  padding:16px 18px calc(env(safe-area-inset-bottom) + 14px);margin:0 auto;max-width:600px;box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+#xsheet{z-index:28;bottom:0}
+#xs-back{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:27}
+.xlang{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}.xlang button{padding:7px 12px;border-radius:999px;background:var(--chip);font-size:13px}.xlang button.on{background:var(--acc);color:#fff;font-weight:600}
+.xsel{max-width:120px;padding:7px;border-radius:10px;background:var(--chip);color:var(--fg);border:0;font-size:13px}
+.xrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.xrow .l{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.4}
+.xrow .l small{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:2px}
+.xrow button{padding:8px 14px;border-radius:999px;background:var(--chip);font-size:13px}
+.xrow button.pri{background:var(--acc);color:#fff;font-weight:600}
+#bsheet .hd{display:flex;gap:14px;align-items:flex-start}
+#bsheet .hd .cv{width:64px;flex:none}
+#bsheet .hd .t{font-size:17px;font-weight:700;line-height:1.35}
+#bsheet .hd .a{font-size:13px;color:var(--sub);margin-top:2px}
+#bsheet .meta{margin:12px 0 4px;font-size:12px;color:var(--sub);line-height:1.8}
+.sb{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.sb.danger{color:#d33}.sb.pri{color:var(--acc);font-weight:700}
+.sbrow{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.sbrow input{flex:1;min-width:120px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:14px}
+.sbrow button{padding:8px 12px;border-radius:999px;background:var(--chip);font-size:13px}
+.sbrow button.on{background:var(--acc);color:#fff}
+.sbrow label{font-size:12px;color:var(--sub);width:100%}
+
+/* リーダー */
+#reader{position:fixed;inset:0}
+#frame{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 4px);
+  width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);border:0;background:var(--bg)}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}
+#status{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 0px);height:24px;display:flex;justify-content:space-between;align-items:center;
+  gap:8px;padding:0 16px;font-size:11px;color:var(--sub);cursor:pointer;z-index:2;font-variant-numeric:tabular-nums}
+#st-home{flex:none;color:var(--acc);font-size:12px;font-weight:700;padding:0 10px;height:26px;margin-left:-8px;border-radius:8px}
+#st-ch{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status span:last-child{white-space:nowrap}
+.bar{position:absolute;left:0;right:0;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .2s;z-index:5}
+#top{top:0;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px}
+#top.hide{transform:translateY(-110%)}
+#top .ttl{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{min-width:44px;height:44px;border-radius:12px;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.ib:active{background:var(--chip)}
+#b-bm.on{color:#e0453a}
+#bottom{bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+#bottom.hide{transform:translateY(110%)}
+#bottom .row{display:flex;align-items:center;gap:10px}
+#bottom input[type=range]{flex:1;accent-color:var(--acc)}
+#pct{font-size:12px;color:var(--sub);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+#bottom .nav{display:flex;justify-content:space-between}
+#bottom .nav button{font-size:12px;color:var(--sub);padding:6px 8px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px}
+#bottom .nav button b{font-size:18px;font-weight:400;color:var(--fg);line-height:1}
+
+/* パネル */
+#backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:8}
+.panel{position:absolute;z-index:9;background:var(--panel);color:var(--fg);box-shadow:0 0 30px rgba(0,0,0,.25)}
+.side{top:0;bottom:0;left:0;width:min(88vw,380px);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.panel h2{margin:0;font-size:15px;padding:16px;border-bottom:1px solid var(--line)}
+.plist{flex:1;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+#toclist button{display:block;width:100%;text-align:left;padding:12px 16px;font-size:14px;line-height:1.4;border-bottom:1px solid var(--line)}
+#toclist button.cur{color:var(--acc);font-weight:700;background:var(--chip)}
+.sechd{padding:14px 16px 6px;font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.04em}
+.item{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.item .m{flex:1;min-width:0;text-align:left;font-size:13px;line-height:1.55}
+.item .m small{display:block;color:var(--sub);font-size:11px}
+.item .m mark{background:rgba(255,214,10,.45);color:inherit;padding:0 1px;border-radius:2px}
+.item .x{color:var(--sub);font-size:16px;padding:0 6px}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+#qrow{padding:10px 12px;border-bottom:1px solid var(--line)}
+#q{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:15px}
+.empty{padding:30px 20px;text-align:center;color:var(--sub);font-size:13px;line-height:1.8}
+#setp{left:0;right:0;bottom:0;border-radius:20px 20px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 12px);max-height:84%;overflow:auto}
+#setp h2{position:sticky;top:0;background:var(--panel);z-index:1}
+.set{padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set>label{font-size:13px;color:var(--sub);min-width:4.6em}
+.seg{display:flex;flex:1;background:var(--chip);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px 2px;border-radius:8px;font-size:13px;white-space:nowrap}
+.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.18);font-weight:600}
+.step{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px}
+.step button{width:56px;height:40px;border-radius:10px;background:var(--chip);font-size:16px}
+.step span{font-variant-numeric:tabular-nums;font-size:15px}
+.set input[type=range]{flex:1;accent-color:var(--acc)}
+
+/* 辞書カード */
+#dict{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:7;max-height:58%;overflow:auto;
+  background:var(--panel);color:var(--fg);border-radius:18px;box-shadow:0 6px 28px rgba(0,0,0,.28);padding:14px 16px 12px;border:1px solid var(--line)}
+#dict.top{bottom:auto;top:calc(env(safe-area-inset-top) + 8px)}
+#dict.peek{padding:7px 12px;max-height:none;overflow:hidden;cursor:pointer}
+#dict.peek #d-gram,#dict.peek #d-note,#dict.peek #d-ctx,#dict.peek #d-foot,#dict.peek #d-mean .ps,#dict.peek #d-mean .ph,#dict.peek #d-mean .pk:nth-child(n+2){display:none}
+#dict.peek .hd{flex-wrap:nowrap;gap:8px}#dict.peek #d-word{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+#dict.peek #d-mean{font-size:14px;margin-top:2px;max-height:2.9em;overflow:hidden}#dict.peek #d-mean .pm{font-size:15px}
+#d-more{display:none;margin-left:auto;font-size:12px;color:var(--acc);font-weight:700;white-space:nowrap}
+#dict.peek #d-more{display:inline}
+#dict .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#d-word{font-size:24px;font-weight:700}
+#d-read{font-size:14px;color:var(--sub)}
+#d-pos{font-size:11px;background:var(--chip);color:var(--sub);padding:2px 8px;border-radius:999px}
+#d-x{margin-left:auto;font-size:20px;color:var(--sub);padding:0 6px}
+#d-mean{margin:8px 0 4px;font-size:17px;line-height:1.6;font-weight:600}
+#d-note{font-size:12px;color:var(--sub);line-height:1.6;white-space:pre-line}
+#d-mean .s{font-weight:400;font-size:15px;line-height:1.65;margin:2px 0}
+#d-mean .s b{font-weight:700}
+#d-mean .more{color:var(--acc);font-size:13px;padding:4px 0}
+#d-ctx{margin-top:10px;padding:10px 12px;background:var(--chip);border-radius:10px;font-size:13px;line-height:1.7}
+#d-ctx b{color:var(--acc)}
+#d-tr{color:var(--sub);margin-top:4px}
+#d-foot{display:flex;gap:8px;margin-top:10px;align-items:center;font-size:12px;color:var(--sub);flex-wrap:wrap}
+#d-foot a,#d-foot button{white-space:nowrap;color:var(--acc);padding:6px 10px;border-radius:8px;background:var(--chip);text-decoration:none;font-size:13px}
+#d-cnt{margin-left:auto}
+#d-mean .pk{margin:0 0 6px}#d-mean .pm{font-size:19px;font-weight:700}#d-mean small{font-size:12px;font-weight:400;color:var(--sub);margin-left:6px}
+#d-mean .pp{background:var(--chip);border-radius:6px;padding:1px 6px}#d-mean .ps{font-size:12px;font-weight:400;color:var(--sub);line-height:1.5}
+#d-mean .ph{font-size:12px;font-weight:700;color:var(--acc);margin:6px 0 2px}
+#d-gram{font-size:14px;font-weight:600;margin:0 0 6px;line-height:1.7}
+#d-gram:empty{display:none}
+.g-m{color:#2f6fed}.g-f{color:#e0457b}.g-n{color:#2e9d57}
+.set select,#v-lang{flex:1;padding:8px 10px;border-radius:10px;background:var(--chip);color:var(--fg);border:0;font-size:14px;min-width:0}
+#v-lang{flex:none;margin:6px 16px 0;width:calc(100% - 32px)}
+.dots::after{content:"…";animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+
+/* 操作ゾーンのガイド */
+#zonehint{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 4px);height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);z-index:3;pointer-events:none;display:flex;opacity:0;transition:opacity .4s}
+#zonehint.on{opacity:1}
+#zonehint div{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;color:#fff;line-height:1.6;white-space:pre-line}
+#zonehint .z1,#zonehint .z3{flex:0 0 22%;background:rgba(47,111,237,.5)}
+#zonehint .z2{flex:1;background:rgba(0,0,0,.28)}
+.hint{padding:0 16px 8px;font-size:12px;color:var(--sub);line-height:1.6}
+
+/* 選択バー */
+#selbar{position:fixed;z-index:12;display:flex;gap:6px;align-items:center;padding:6px 8px;background:rgba(28,28,32,.94);color:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#selbar button{height:32px;min-width:32px;border-radius:16px;font-size:13px;padding:0 10px;color:#fff;background:rgba(255,255,255,.12)}
+#selbar button.c{padding:0;width:30px;min-width:30px;height:30px;border:2px solid rgba(255,255,255,.7)}
+
+/* 単語帳 */
+#vocab{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#vocab header{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+#vocab header h2{flex:1;margin:0;font-size:16px;text-align:center}
+#v-q{margin:10px 14px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font:inherit;font-size:14px}
+#v-list{flex:1;overflow:auto;padding:6px 0}
+.v-item{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.v-item .m{flex:1;min-width:0}
+.v-item .w{font-size:17px;font-weight:700}.v-item .w small{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
+.v-item .d{font-size:14px;margin-top:2px;line-height:1.5}
+.v-item .c{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}
+.v-item .x{color:var(--sub);font-size:18px;padding:0 6px;align-self:flex-start}
+.v-empty{padding:40px 24px;text-align:center;color:var(--sub);line-height:1.8;font-size:14px}
+#vocab footer{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);flex-wrap:wrap}
+#vocab footer button{flex:1;min-width:30%;padding:11px 6px;border-radius:10px;background:var(--chip);font-size:14px}
+#vocab footer button.pri{background:var(--acc);color:#fff;font-weight:600}
+#vocab footer button.danger{color:#d33}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 70px);transform:translateX(-50%);background:rgba(20,20,20,.9);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:13px;z-index:30;max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#loading{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--sub)}
+
+/* ===== デザイン刷新 ===== */
+:root{--bg:#f2f0eb;--fg:#14161a;--sub:#7a766e;--bar:rgba(246,244,239,.9);--line:rgba(20,22,26,.1);--acc:#1b2a49;--on:#fff;--panel:#fbfaf7;--chip:rgba(20,22,26,.055);--r:12px;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace}
+[data-theme=sepia]{--bg:#efe4cb;--fg:#3b2f1f;--sub:#8a7757;--bar:rgba(243,233,210,.92);--line:rgba(59,47,31,.16);--acc:#7a3b1c;--on:#fff;--panel:#f6eed8;--chip:rgba(59,47,31,.07)}
+[data-theme=gray]{--bg:#3c3d42;--fg:#e9e9ec;--sub:#a3a4ab;--bar:rgba(50,51,56,.92);--line:rgba(255,255,255,.12);--acc:#e0c07e;--on:#1a1a1d;--panel:#313237;--chip:rgba(255,255,255,.08)}
+[data-theme=dark]{--bg:#0b0c0f;--fg:#d6d8dd;--sub:#7f8590;--bar:rgba(16,17,21,.88);--line:rgba(255,255,255,.08);--acc:#d9b26a;--on:#16130b;--panel:#14161b;--chip:rgba(255,255,255,.06)}
+html,body{font-family:"Inter",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:.01em}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+button span{pointer-events:none}
+.ib{border-radius:10px;color:var(--fg)}
+.ib svg.i{width:21px;height:21px}
+.ib:active{background:var(--chip)}
+.cnt{font-style:normal;font-family:var(--mono);font-size:10px;line-height:1;margin-left:4px;padding:3px 5px;border-radius:5px;background:var(--acc);color:var(--on);align-self:flex-start;margin-top:9px}
+#h-voc{gap:0}
+/* 本棚 */
+#lib-h{padding:12px 8px 6px 20px}
+#lib-h h1{display:flex;align-items:baseline;gap:12px;font-weight:700}
+#lib-h .wm{font-size:20px;letter-spacing:.34em;font-weight:800}
+#lib-h small{font-size:11px;letter-spacing:.22em;color:var(--sub);font-weight:500}
+#l-q,#l-sort,#l-colbar input,.sbrow input,#q,#v-q{border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px}
+#l-q:focus,#q:focus,#v-q:focus{outline:0;border-color:var(--acc)}
+#l-dir{background:transparent;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#l-dir svg.i{width:17px;height:17px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;letter-spacing:.06em}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.cv{border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 24px -8px rgba(0,0,0,.45)}
+.cv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.cv.ph{font-weight:700;letter-spacing:.04em}
+.bdg{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;border-radius:4px;background:rgba(10,10,12,.72);backdrop-filter:blur(4px)}
+.bdg.fin{background:var(--acc);color:var(--on)}
+.card .t{font-size:12px;font-weight:600;letter-spacing:.02em}
+.cont{border-radius:14px;background:transparent;border:1px solid var(--line);padding:16px}
+.cont small{font-family:var(--mono);letter-spacing:.2em;font-size:10px;color:var(--acc)}
+.pbar{height:2px}
+.libempty .bigico svg.i{width:46px;height:46px;stroke-width:1.1;color:var(--sub)}
+.btn,.sb.pri{border-radius:10px}
+.btn{padding:12px 22px;background:var(--acc);color:var(--on);font-weight:600;letter-spacing:.06em;font-size:14px}
+#l-foot{font-size:10px;letter-spacing:.08em}
+/* シート */
+#bs-back,#xs-back{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+#bsheet,#xsheet{border-radius:18px 18px 0 0;border-top:1px solid var(--line);box-shadow:0 -20px 50px rgba(0,0,0,.4)}
+.sb{padding:15px 4px;font-size:14px;letter-spacing:.04em}
+.sb.pri{color:var(--acc);font-weight:700}
+.xlang button,.xrow button,.sbrow button{border-radius:8px;border:1px solid var(--line);background:transparent;font-size:12.5px}
+.xlang button.on,.xrow button.pri,.sbrow button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+/* リーダー */
+.bar{backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+#top .ttl{font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--sub)}
+#b-home{gap:2px;padding:0 10px 0 4px;font-size:13px;letter-spacing:.08em}
+#b-home svg.i,#st-home svg.i{width:18px;height:18px}
+#b-bm.on{color:var(--acc)}#b-bm.on svg.i{fill:var(--acc)}
+#status{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+#st-home{display:flex;align-items:center;gap:0;font-family:inherit;font-weight:600;font-size:11px;padding:0 8px 0 2px;color:var(--sub)}
+#bottom{gap:8px}
+#bottom .nav button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;letter-spacing:.1em;color:var(--sub);min-width:56px}
+#bottom .nav button svg.i{width:20px;height:20px;color:var(--fg)}
+#pct{font-family:var(--mono);font-size:11px}
+input[type=range]{accent-color:var(--acc)}
+/* パネル */
+.panel{box-shadow:0 0 60px rgba(0,0,0,.45)}
+.panel h2{font-size:11px;letter-spacing:.28em;font-weight:700;color:var(--sub);text-transform:uppercase;padding:18px 16px 14px}
+#backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(2px)}
+#toclist button{font-size:13.5px;padding:13px 16px}
+#toclist button.cur{background:transparent;box-shadow:inset 3px 0 0 var(--acc)}
+.sechd{font-family:var(--mono);font-size:10px;letter-spacing:.2em}
+.item .x svg.i,.v-item .x svg.i{width:16px;height:16px}
+#setp{border-radius:18px 18px 0 0;border-top:1px solid var(--line)}
+.set>label{font-size:11px;letter-spacing:.14em;color:var(--sub)}
+.seg{background:var(--chip);border-radius:9px;padding:3px}
+.seg button{border-radius:7px;font-size:12.5px}
+.seg button.on{background:var(--acc);color:var(--on);box-shadow:none;font-weight:600}
+.step button{border-radius:9px;border:1px solid var(--line);background:transparent}
+/* 辞書 */
+#dict{border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:0 20px 50px -10px rgba(0,0,0,.55);padding:16px 18px 14px}
+#d-word{font-size:25px;font-weight:700;letter-spacing:.01em}
+#d-pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border-radius:5px;text-transform:uppercase}
+#d-x{display:flex;align-items:center;padding:4px;border-radius:8px}
+#d-x svg.i{width:18px;height:18px}
+#d-more{font-size:11px;letter-spacing:.1em}
+#d-mean .pm{font-size:18px}
+#d-mean .ph{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+#d-ctx{border-radius:8px;background:transparent;border-left:2px solid var(--acc);border-radius:0 8px 8px 0;padding:6px 12px}
+#d-foot a,#d-foot button{display:inline-flex;align-items:center;gap:6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:12px;letter-spacing:.04em;padding:7px 11px}
+#d-foot svg.i{width:15px;height:15px}
+#d-foot a svg.i{opacity:.6}
+.g-m{color:#6f9bff}.g-f{color:#ff7aa6}.g-n{color:#58c28a}
+/* 選択バー */
+#selbar{border-radius:12px;background:rgba(14,15,18,.94);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+#selbar button{border-radius:8px;letter-spacing:.06em}
+#selbar button.c{border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+#selbar #sb-x{display:flex;align-items:center;justify-content:center;padding:0}#selbar #sb-x svg.i{width:15px;height:15px}
+/* 単語帳 */
+#vocab header h2{font-size:11px;letter-spacing:.3em;font-weight:700}
+#vocab header .ib{gap:2px;font-size:13px;letter-spacing:.06em}
+.v-item .w{font-size:17px;letter-spacing:.01em}
+.v-item .w small{font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+#vocab footer button{border-radius:9px;border:1px solid var(--line);background:transparent;font-size:13px;letter-spacing:.08em}
+#vocab footer button.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#toast{border-radius:10px;background:rgba(14,15,18,.94);border:1px solid rgba(255,255,255,.1);letter-spacing:.04em;font-size:12.5px}
+#loading{font-family:var(--mono);letter-spacing:.3em;font-size:11px}
+#zonehint .z1,#zonehint .z3{background:rgba(27,42,73,.55)}
+</style>
+</head>
+<body data-theme="light">
+
+<div id="home">
+  <header id="lib-h">
+    <h1><span class="wm">LINGUA</span><small>本棚</small></h1>
+    <button class="ib" id="l-add" aria-label="本を追加"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" id="h-voc" aria-label="単語帳"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></button>
+    <button class="ib" id="h-bak" aria-label="バックアップ・復元"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></button>
+    <button class="ib" id="l-view" aria-label="表示の切り替え"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  </header>
+  <div id="l-tools">
+    <input id="l-q" type="search" placeholder="タイトル・著者を検索">
+    <select id="l-sort" aria-label="並べ替え">
+      <option value="recent">最近読んだ</option><option value="added">追加した順</option><option value="title">タイトル</option><option value="author">著者</option><option value="progress">進捗</option>
+    </select>
+    <button id="l-dir" aria-label="昇順・降順"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m0 0-5-5m5 5 5-5"/></svg></button>
+  </div>
+  <div id="l-chips"></div>
+  <div id="l-colbar" class="hidden"></div>
+  <div id="l-body"></div>
+  <div id="l-foot"></div>
+  <input type="file" id="bak-file" accept=".json,application/json" hidden>
+  <input type="file" id="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple hidden>
+</div>
+<div id="bs-back" class="hidden"></div>
+<div id="bsheet" class="hidden"></div>
+<div id="xs-back" class="hidden"></div>
+<div id="xsheet" class="hidden"></div>
+
+<div id="reader" class="hidden">
+  <iframe id="frame" title="本文"></iframe>
+  <div id="dim"></div>
+  <div id="zonehint"><div class="z1"></div><div class="z2"></div><div class="z3"></div></div>
+  <div id="status"><button id="st-home" aria-label="本棚に戻る"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>本棚</span></button><span id="st-ch"></span><span id="st-pct"></span></div>
+
+  <div id="top" class="bar hide">
+    <button class="ib" id="b-home" aria-label="本棚に戻る"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>本棚</span></button>
+    <div class="ttl" id="b-title"></div>
+    <button class="ib" id="b-search" aria-label="検索"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <button class="ib" id="b-bm" aria-label="しおり"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg></button>
+    <button class="ib" id="b-set" aria-label="表示設定"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9.5 6l5.5 12M6 14h7M16 18l2.8-6.3L21 18"/></svg></button>
+  </div>
+  <div id="bottom" class="bar hide">
+    <div class="row"><input type="range" id="slider" min="0" max="1000" value="0"><span id="pct">0%</span></div>
+    <div class="nav">
+      <button id="b-prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>前の章</button>
+      <button id="b-toc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></svg>目次</button>
+      <button id="b-marks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5-8.5 8.5H5.5v-5z"/><path d="M4 21h8"/></svg>しおり等</button>
+      <button id="b-voc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>単語帳</button>
+      <button id="b-next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>次の章</button>
+    </div>
+  </div>
+
+  <div id="dict" class="hidden">
+    <div class="hd"><span id="d-word"></span><span id="d-read"></span><span id="d-pos"></span><span id="d-more">詳しく</span><button id="d-x" aria-label="閉じる"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div id="d-mean"></div><div id="d-gram"></div><div id="d-note"></div>
+    <div id="d-ctx" class="hidden"><div id="d-sen"></div><div id="d-tr"></div></div>
+    <div id="d-foot">
+      <button id="d-hl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5-8.5 8.5H5.5v-5z"/><path d="M4 21h8"/></svg><span>ハイライト</span></button><button id="d-say"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/></svg><span>発音</span></button><button id="d-says" class="hidden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/></svg><span>文</span></button>
+      <a id="d-link" target="_blank" rel="noopener">辞書<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg></a><a id="d-gt" target="_blank" rel="noopener">翻訳（語）<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg></a><a id="d-gts" target="_blank" rel="noopener">翻訳（文）<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg></a>
+      <span id="d-cnt"></span>
+    </div>
+  </div>
+
+  <div id="backdrop" class="hidden"></div>
+  <div id="tocp" class="panel side hidden"><h2>目次</h2><div id="toclist" class="plist"></div></div>
+  <div id="markp" class="panel side hidden"><h2>しおり・ハイライト</h2><div id="marklist" class="plist"></div></div>
+  <div id="srchp" class="panel side hidden"><h2>本文を検索</h2>
+    <div id="qrow"><input id="q" type="search" placeholder="単語やフレーズ（Enterで検索）" enterkeyhint="search"></div>
+    <div id="reslist" class="plist"></div></div>
+
+  <div id="setp" class="panel hidden">
+    <h2>表示設定</h2>
+    <div class="set"><label>閲覧方式</label><div class="seg" data-key="flow"><button data-v="paged">ページ</button><button data-v="scroll">スクロール</button></div></div>
+    <div class="set"><label>めくり効果</label><div class="seg" data-key="anim"><button data-v="slide">スライド</button><button data-v="none">なし</button></div></div>
+    <div class="set"><label>見開き</label><div class="seg" data-key="spread"><button data-v="auto">横長なら2ページ</button><button data-v="off">1ページ</button></div></div>
+    <div class="set"><label>書字方向</label><div class="seg" data-key="mode"><button data-v="auto">自動</button><button data-v="vertical">縦書き</button><button data-v="horizontal">横書き</button></div></div>
+    <div class="set"><label>テーマ</label><div class="seg" data-key="theme"><button data-v="light">白</button><button data-v="sepia">セピア</button><button data-v="gray">グレー</button><button data-v="dark">黒</button></div></div>
+    <div class="set"><label>明るさ</label><input type="range" id="set-bright" min="0.3" max="1" step="0.05"></div>
+    <div class="set"><label>文字サイズ</label><div class="step"><button id="sz-minus"> A− </button><span id="sz-v">100%</span><button id="sz-plus"> A+ </button></div></div>
+    <div class="set"><label>書体</label><div class="seg" data-key="font"><button data-v="serif">明朝</button><button data-v="sans">ゴシック</button><button data-v="round">丸</button><button data-v="book">書籍</button></div></div>
+    <div class="set"><label>行間</label><input type="range" id="set-lh" min="1.3" max="2.6" step="0.1"></div>
+    <div class="set"><label>余白</label><div class="seg" data-key="margin"><button data-v="narrow">狭い</button><button data-v="mid">標準</button><button data-v="wide">広い</button></div></div>
+    <div class="set"><label>文字揃え</label><div class="seg" data-key="align"><button data-v="book">書籍</button><button data-v="justify">両端</button><button data-v="left">左</button></div></div>
+    <div class="set"><label>段落間隔</label><div class="seg" data-key="para"><button data-v="book">書籍</button><button data-v="0">なし</button><button data-v="0.5">小</button><button data-v="1">大</button></div></div>
+    <div class="set"><label>タップ操作</label><div class="seg" data-key="tap"><button data-v="swipe">スワイプ</button><button data-v="zone">端タップ</button><button data-v="lookup">全面で調べる</button><button data-v="page">めくり中心</button></div></div>
+    <div class="set"><label>この本の言語</label><select id="set-lang"></select></div>
+    <div class="hint" id="tap-help"></div>
+    <div class="hint">辞書データ：EJDict（CC0）／JMdict（EDRDG, CC BY-SA）・FreeDict（GPL/CC BY-SA）／Wiktionary由来のsimplemma・german-nouns（CC BY-SA）。AIは使いません。</div>
+    <div class="set" id="edge-row"><label>端の幅</label><div class="seg" data-key="edge"><button data-v="14">狭い</button><button data-v="20">標準</button><button data-v="28">広い</button></div></div>
+  </div>
+</div>
+
+<div id="selbar" class="hidden">
+  <button class="c" data-c="y" style="background:#ffd60a" aria-label="黄"></button>
+  <button class="c" data-c="g" style="background:#30d158" aria-label="緑"></button>
+  <button class="c" data-c="b" style="background:#64b5ff" aria-label="青"></button>
+  <button class="c" data-c="p" style="background:#ff6fa8" aria-label="桃"></button>
+  <button id="sb-look">調べる</button>
+  <button id="sb-x" aria-label="閉じる"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+
+<div id="vocab" class="hidden">
+  <header><button class="ib" id="v-back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>戻る</span></button><h2>単語帳 <small id="v-n"></small></h2><span style="width:60px"></span></header>
+  <input id="v-q" type="search" placeholder="検索（単語・意味・例文）">
+  <select id="v-lang" class="hidden"></select>
+  <div id="v-list"></div>
+  <footer>
+    <button class="pri" id="v-export">保存・コピー</button><button class="danger" id="v-clear">全削除</button>
+  </footer>
+</div>
+<div id="loading" class="hidden">読み込み中…</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const dec = new TextDecoder('utf-8');
+const SERIF = '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",Georgia,serif';
+const SANS = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",-apple-system,"Segoe UI",sans-serif';
+const ROUND = '"Hiragino Maru Gothic ProN","Yu Gothic Rounded","M PLUS Rounded 1c","Arial Rounded MT Bold",sans-serif';
+const FONTS = {serif:SERIF, sans:SANS, round:ROUND, book:null};
+const THEMES = {
+  light:{bg:'#fbfaf7',fg:'#222222',acc:'#2f6fed'},
+  sepia:{bg:'#f3e9d2',fg:'#4a3b27',acc:'#a0522d'},
+  gray:{bg:'#4a4a4f',fg:'#e8e8ea',acc:'#8ab4ff'},
+  dark:{bg:'#16181d',fg:'#cfd3da',acc:'#7aa7ff'}
+};
+const VOID = new Set('br hr img input meta link area base col embed source track wbr'.split(' '));
+const MIME = {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',avif:'image/avif',bmp:'image/bmp'};
+const HLC = {y:'hl-y', g:'hl-g', b:'hl-b', p:'hl-p'};
+const HLDOT = {y:'#ffd60a', g:'#30d158', b:'#64b5ff', p:'#ff6fa8'};
+
+function lsGet(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? (d === undefined ? {} : d) : v; }catch(e){ return d === undefined ? {} : d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+const ICON = {plus:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',vocab:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>',save:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>',list:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',grid:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="6" height="6" rx="1"/><rect x="13" y="5" width="6" height="6" rx="1"/><rect x="5" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg>',search:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>',bm:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.8L7 20z"/></svg>',toc:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></svg>',mark:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5-8.5 8.5H5.5v-5z"/><path d="M4 21h8"/></svg>',say:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/></svg>',left:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>',right:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>',x:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',up:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0-5 5m5-5 5 5"/></svg>',down:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m0 0-5-5m5 5 5-5"/></svg>',ext:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg>',type:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 9.5 6l5.5 12M6 14h7M16 18l2.8-6.3L21 18"/></svg>'};
+let S = Object.assign({size:100, flow:'paged', anim:'slide', spread:'auto', mode:'auto', theme:'light', font:'serif', lh:1.8,
+  margin:'mid', align:'book', para:'book', bright:1, tap:'swipe', edge:'20'}, lsGet('epub-reader-settings'));
+if(S.tap === 'on') S.tap = 'lookup'; else if(S.tap === 'off') S.tap = 'page';
+if(!S.tapV3){ S.tapV3 = 1; S.tap = 'swipe'; }
+if(!(S.font in FONTS)) S.font = 'serif';
+
+/* ---------- ZIP（外部ライブラリ不要） ---------- */
+class Zip{
+  constructor(buf){
+    this.buf = buf; this.dv = new DataView(buf); this.u8 = new Uint8Array(buf);
+    this.entries = new Map(); this.lower = new Map(); this.parse();
+  }
+  parse(){
+    const dv = this.dv; let p = this.buf.byteLength - 22; const min = Math.max(0, p - 65557);
+    while(p >= min && dv.getUint32(p,true) !== 0x06054b50) p--;
+    if(p < min) throw new Error('EPUB（ZIP）として読み取れませんでした');
+    const n = dv.getUint16(p+10,true); let off = dv.getUint32(p+16,true);
+    for(let i=0;i<n;i++){
+      if(dv.getUint32(off,true) !== 0x02014b50) break;
+      const method = dv.getUint16(off+10,true), csize = dv.getUint32(off+20,true);
+      const nl = dv.getUint16(off+28,true), el = dv.getUint16(off+30,true), cl = dv.getUint16(off+32,true);
+      const lho = dv.getUint32(off+42,true);
+      const name = dec.decode(this.u8.subarray(off+46, off+46+nl));
+      this.entries.set(name,{method,csize,lho});
+      this.lower.set(name.toLowerCase(), name);
+      off += 46 + nl + el + cl;
+    }
+  }
+  find(name){ return this.entries.has(name) ? name : (this.lower.get(name.toLowerCase()) || null); }
+  async read(name){
+    const real = this.find(name); if(!real) return null;
+    const e = this.entries.get(real), dv = this.dv, o = e.lho;
+    const start = o + 30 + dv.getUint16(o+26,true) + dv.getUint16(o+28,true);
+    const data = this.u8.subarray(start, start + e.csize);
+    if(e.method === 0) return data;
+    if(e.method !== 8) throw new Error('未対応の圧縮方式です');
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  async text(name){ const d = await this.read(name); return d ? dec.decode(d) : null; }
+}
+
+/* ---------- EPUB解析 ---------- */
+function parseXML(s){
+  const d = new DOMParser().parseFromString(s,'application/xml');
+  if(d.querySelector('parsererror')) throw new Error('XMLの解析に失敗しました');
+  return d;
+}
+function resolvePath(base, href){
+  const u = new URL(href, 'http://h/' + base.split('#')[0]);
+  let path = u.pathname.slice(1); let frag = u.hash ? u.hash.slice(1) : '';
+  try{ path = decodeURIComponent(path); }catch(e){}
+  try{ frag = decodeURIComponent(frag); }catch(e){}
+  return {path, frag};
+}
+const kids = (el, name) => [...el.children].filter(c => c.localName === name);
+
+let book = null, cur = 0, loadToken = 0, vert = false;
+let hls = [], bms = [];
+const blobCache = new Map();
+
+/* ---------- 言語の自動判定 ---------- */
+const STOP = {
+  en:'the of and to in is that it was for with as he be on by at had not are but from or have an they which you were her all she there would their we him been has when who will more no if out so said what up its about into than them can only other some could these then do any my now such like our over me even most also did many before must where much your well should because each just those how too little very make still own see men here between both under never same another while might us great since against go came right used take three'.split(' '),
+  de:'der die das und ist nicht ein eine einen einem einer eines zu den dem des mit sich auf für von im aber auch es er sie wir ihr ich du war wird wurde hat haben sind sein dass wie als wenn noch nur oder aus bei nach über um an so was wer kann dann schon mehr hier doch da zum zur vom ins am mir mich dir ihm ihn uns euch einmal sehr immer wieder diese dieser dieses jetzt hatte waren wurden werden können muss'.split(' '),
+  fr:'le la les de des du un une et est en que qui dans pour pas sur au aux avec il elle ils elles nous vous je tu se ne ce cette ces son sa ses mais ou où plus par comme tout être avoir fait sont était été très aussi bien même sans sous leur leurs lui y a'.split(' '),
+  es:'el la los las de del un una unos unas y es en que por con para no se su sus al lo como más pero sus le ya o este esta si porque muy sin sobre también me hasta hay donde quien desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mí antes algunos qué unos yo otro otras otra él tanto esa estos mucho quienes nada muchos cual poco ella estar estas algunas algo nosotros'.split(' '),
+  it:'il lo la i gli le di del della dei delle un una e è in che per con non si su come più ma anche se da al alla ai alle nel nella sono ha hanno questo questa quello quella io tu lui lei noi voi loro mi ti ci vi suo sua suoi molto tutto tutti essere fatto stato era ho sei siamo'.split(' '),
+  pt:'o a os as de do da dos das um uma e é em que por com para não se seu sua seus suas ao como mais mas foi são ou também já está muito nos eu ele ela nós eles elas isso isto este esta tem ter só até sem sobre entre quando mesmo depois são era'.split(' '),
+  nl:'de het een en van in is dat op te zijn met voor niet aan er ook als maar om ze bij of nog uit naar dan wat hij zij we ik je je hem haar wordt worden had hebben heeft werd was waren deze die dit al over door meer geen toch wel nu zo'.split(' '),
+  la:'et in est non ad cum quod ut sed qui quae sunt esse ab ex de per pro si nec aut quam hoc haec id eius sua suo suis enim autem etiam ergo ita tamen neque quo'.split(' ')
+};
+const STOPSET = Object.fromEntries(Object.entries(STOP).map(([k, v]) => [k, new Set(v)]));
+function detectLang(text){
+  if(!text || text.length < 200) return null;
+  const letters = (text.match(/\p{L}/gu) || []).length || 1;
+  const cnt = re => (text.match(re) || []).length / letters;
+  const kana = cnt(/[぀-ヿ]/g), han = cnt(/[㐀-鿿]/g), hang = cnt(/[가-힯]/g), cyr = cnt(/[Ѐ-ӿ]/g), grk = cnt(/[Ͱ-Ͽ]/g), arb = cnt(/[؀-ۿ]/g), heb = cnt(/[֐-׿]/g);
+  if(kana > 0.04) return 'ja';
+  if(hang > 0.3) return 'ko';
+  if(han > 0.3) return 'zh';
+  if(cyr > 0.3) return 'ru';
+  if(grk > 0.3) return 'el';
+  if(arb > 0.3) return 'ar';
+  if(heb > 0.3) return 'he';
+  const toks = (text.toLowerCase().match(/[\p{L}']+/gu) || []);
+  if(toks.length < 80) return null;
+  const sc = Object.entries(STOPSET).map(([k, st]) => [k, toks.filter(t => st.has(t)).length / toks.length]).sort((a, b) => b[1] - a[1]);
+  if(sc[0][1] >= 0.07 && sc[0][1] >= sc[1][1] * 1.35) return sc[0][0];
+  return null;
+}
+async function sampleText(zip, spine){
+  let out = '';
+  for(const sp of spine.slice(0, 14)){
+    try{
+      const t = (await zip.text(sp.path)).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+      if(t.length > 600) out += t.slice(0, 3500) + ' ';
+      if(out.length > 10000) break;
+    }catch(e){}
+  }
+  return out;
+}
+
+async function parseBook(file, buf){
+  const zip = new Zip(buf || await file.arrayBuffer());
+  const container = await zip.text('META-INF/container.xml');
+  if(!container) throw new Error('container.xmlが見つかりません（EPUBではない可能性）');
+  const opfPath = parseXML(container).querySelector('rootfile').getAttribute('full-path');
+  const opf = parseXML(await zip.text(opfPath));
+
+  const manifest = new Map(), types = new Map();
+  opf.querySelectorAll('manifest > item').forEach(it => {
+    const path = resolvePath(opfPath, it.getAttribute('href')).path;
+    const o = {id:it.getAttribute('id'), path, type:it.getAttribute('media-type')||'', props:it.getAttribute('properties')||''};
+    manifest.set(o.id, o); types.set(path, o.type);
+  });
+  const spineEl = opf.querySelector('spine');
+  const spine = [];
+  spineEl.querySelectorAll('itemref').forEach(r => {
+    const m = manifest.get(r.getAttribute('idref'));
+    if(m && /html|xml/.test(m.type)) spine.push({path:m.path, id:m.id});
+  });
+  if(!spine.length) throw new Error('本文が見つかりませんでした');
+  const pathIdx = new Map(spine.map((s,i)=>[s.path,i]));
+
+  const title = ((opf.querySelector('metadata title')||{}).textContent||'').trim() || file.name.replace(/\.epub$/i,'');
+  const author = ((opf.querySelector('metadata creator')||{}).textContent||'').trim();
+  const metaLang = (((opf.querySelector('metadata language')||{}).textContent||'').trim()).replace(/[^A-Za-z-]/g,'');
+  let coverItem = [...manifest.values()].find(m => m.props.split(/\s+/).includes('cover-image'));
+  if(!coverItem){ const cm = opf.querySelector('metadata meta[name="cover"]'); if(cm) coverItem = manifest.get(cm.getAttribute('content')); }
+  if(!coverItem) coverItem = [...manifest.values()].find(m => /^image\//.test(m.type) && /cover/i.test(m.id + m.path));
+  const coverPath = coverItem ? coverItem.path : '';
+  const rtl = (spineEl.getAttribute('page-progression-direction')||'') === 'rtl';
+
+  const raw = [];
+  const navItem = [...manifest.values()].find(m => m.props.split(/\s+/).includes('nav'));
+  try{
+    if(navItem){
+      const t = await zip.text(navItem.path);
+      let d = new DOMParser().parseFromString(t,'application/xhtml+xml');
+      if(d.querySelector('parsererror')) d = new DOMParser().parseFromString(t,'text/html');
+      const navs = [...d.querySelectorAll('nav')];
+      const nav = navs.find(n => (n.getAttribute('epub:type')||'').includes('toc')) || navs[0];
+      const ol = nav && nav.querySelector('ol');
+      (function walk(ol, level){
+        for(const li of kids(ol,'li')){
+          const a = [...li.children].find(c => c.localName==='a' || c.localName==='span');
+          if(a) raw.push({label:a.textContent.replace(/\s+/g,' ').trim(), href:a.getAttribute('href'), level, base:navItem.path});
+          const sub = kids(li,'ol')[0]; if(sub) walk(sub, level+1);
+        }
+      })(ol, 0);
+    }
+  }catch(e){}
+  if(!raw.length){
+    const ncxId = spineEl.getAttribute('toc');
+    const ncx = (ncxId && manifest.get(ncxId)) || [...manifest.values()].find(m => /ncx/.test(m.type));
+    if(ncx){
+      try{
+        const d = parseXML(await zip.text(ncx.path));
+        (function walk(el, level){
+          for(const np of kids(el,'navPoint')){
+            const label = (np.querySelector('navLabel text')||{}).textContent;
+            const c = kids(np,'content')[0];
+            raw.push({label:(label||'').replace(/\s+/g,' ').trim(), href:c && c.getAttribute('src'), level, base:ncx.path});
+            walk(np, level+1);
+          }
+        })(d.querySelector('navMap'), 0);
+      }catch(e){}
+    }
+  }
+  let toc = [];
+  for(const r of raw){
+    if(!r.href) continue;
+    const {path, frag} = resolvePath(r.base, r.href);
+    if(pathIdx.has(path)) toc.push({label:r.label, level:r.level, idx:pathIdx.get(path), frag});
+  }
+  if(!toc.length) toc = spine.map((s,i) => ({label:`セクション ${i+1}`, level:0, idx:i, frag:''}));
+
+  let lang = metaLang || 'ja';
+  const det = detectLang(await sampleText(zip, spine));
+  if(det && det !== lang.slice(0,2).toLowerCase()) lang = det;
+  return {zip, title, author, lang, autoLang:lang, coverPath, spine, pathIdx, toc, rtl, types, id: title + '|' + file.size};
+}
+
+async function blobURL(path){
+  if(blobCache.has(path)) return blobCache.get(path);
+  const data = await book.zip.read(path);
+  if(!data){ blobCache.set(path,null); return null; }
+  const ext = (path.split('.').pop()||'').toLowerCase();
+  const type = MIME[ext] || book.types.get(path) || 'application/octet-stream';
+  const url = URL.createObjectURL(new Blob([data], {type}));
+  blobCache.set(path, url); return url;
+}
+
+async function processCSS(css, path){
+  css = css.replace(/@charset[^;]*;/g,'').replace(/@import[^;]*;/g,'').replace(/@font-face\s*\{[^}]*\}/g,'');
+  const re = /url\(\s*(['"]?)([^)'"]+)\1\s*\)/g;
+  const urls = new Set(); css.replace(re,(m,q,u)=>{ urls.add(u); return m; });
+  const map = {};
+  for(const u of urls){
+    if(/^(data:|blob:)/.test(u)) continue;
+    map[u] = (await blobURL(resolvePath(path,u).path)) || 'about:blank';
+  }
+  return css.replace(re,(m,q,u) => map[u] ? `url("${map[u]}")` : m);
+}
+
+/* ---------- 表示用CSS ---------- */
+const BASE_CSS = 'html{scrollbar-width:none}::-webkit-scrollbar{display:none}img,svg,video{max-width:100%}a{text-decoration:none}';
+const paged = () => S.flow === 'paged';
+
+function geom(v){
+  const W = frame.clientWidth, H = frame.clientHeight;
+  const b = {narrow:12, mid:22, wide:40}[S.margin] || 22;
+  const padX = Math.round(b * (W > 600 ? 1.7 : 1));
+  const padY = Math.round(b * 0.8) + 8;
+  const cols = (!v && paged() && S.spread === 'auto' && W >= 720 && W > H * 1.1) ? 2 : 1;
+  return {W, H, padX, padY, cols};
+}
+
+// v: true=縦書き, false=横書き, null=判定用（書字方向を上書きしない）
+function userCSS(v){
+  const th = THEMES[S.theme] || THEMES.light;
+  const ff = FONTS[S.font];
+  const al = S.align === 'justify' ? 'justify' : S.align === 'left' ? 'left' : null;
+  const pm = S.para === 'book' ? null : +S.para;
+  let c = `html{font-size:${(16*S.size/100).toFixed(2)}px!important;background:${th.bg}!important;-webkit-text-size-adjust:100%}
+body{background:${th.bg}!important;color:${th.fg}!important;${ff?`font-family:${ff}!important;`:''}font-size:1rem!important;line-height:${S.lh}!important;margin:0!important;box-sizing:border-box!important;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+body *{color:inherit!important;${ff?'font-family:inherit!important;':''}background-color:transparent!important}
+body a,body a *{color:${th.acc}!important}
+body,body *{box-sizing:border-box!important}
+body div,body section,body article,body aside,body header,body footer,body main,body nav,body p,body blockquote,body ul,body ol,body li,body dl,body dd,body dt,body h1,body h2,body h3,body h4,body h5,body h6,body pre,body figure,body figcaption,body span.calibre,body .calibre{max-width:100%!important;min-width:0!important;margin-right:0!important;padding-right:0!important}
+body div,body section,body article,body p,body blockquote,body ul,body ol,body li,body dl,body dd,body dt,body h1,body h2,body h3,body h4,body h5,body h6,body figure{width:auto!important;float:none!important;position:static!important;left:auto!important;right:auto!important}
+body pre{white-space:pre-wrap!important}body table{max-width:100%!important}body img,body svg{max-width:100%!important;height:auto}
+${S.tap!=='page'?'body{-webkit-touch-callout:none}\n':''}body mark.hl-y{background-color:rgba(255,214,10,.5)!important}
+body mark.hl-g{background-color:rgba(48,209,88,.45)!important}
+body mark.hl-b{background-color:rgba(100,181,255,.5)!important}
+body mark.hl-p{background-color:rgba(255,111,168,.45)!important}
+body p,body li,body div,body blockquote,body dd{line-height:${S.lh}!important${al?`;text-align:${al}!important`:''}}
+${pm!==null?`body p{margin-block-start:0!important;margin-block-end:${pm}em!important}`:''}
+`;
+  if(v === null) return c + 'body{padding:1rem 1.2rem!important}';
+  const g = geom(v);
+  if(v) c += 'html,body{writing-mode:vertical-rl!important;-webkit-writing-mode:vertical-rl!important}\n';
+  else if(S.mode !== 'auto') c += 'html,body{writing-mode:horizontal-tb!important;-webkit-writing-mode:horizontal-tb!important}\n';
+  if(paged()){
+    c += `html,body{touch-action:none}html{overflow:hidden!important;width:${g.W}px!important;height:${g.H}px!important}
+img,svg,video{max-height:${g.H - 2*g.padY}px!important;object-fit:contain;break-inside:avoid}\n`;
+    if(v){
+      c += `body{width:${g.W}px!important;height:${g.H}px!important;max-width:none!important;padding:${g.padY}px ${g.padX}px!important;
+column-count:1!important;column-gap:${2*g.padY}px!important;column-fill:auto!important;overflow:visible!important}
+img,svg{max-width:${g.W - 2*g.padX}px!important}`;
+    }else{
+      c += `body{width:${g.W}px!important;height:${g.H}px!important;max-width:none!important;padding:${g.padY}px ${g.padX}px!important;
+column-count:${g.cols}!important;column-gap:${2*g.padX}px!important;column-fill:auto!important;overflow:visible!important}`;
+    }
+  }else if(v){
+    c += `html{height:100%}body{padding:${g.padY}px ${g.padX}px!important}img,svg{max-height:90vh;max-width:90vw}`;
+  }else{
+    c += `body{padding:${g.padY}px ${g.padX}px!important;max-width:44em!important;margin-left:auto!important;margin-right:auto!important}img,svg{max-height:90vh;height:auto}`;
+  }
+  return c;
+}
+
+async function loadChapterDoc(idx){
+  const item = book.spine[idx];
+  const raw = await book.zip.text(item.path);
+  let doc = new DOMParser().parseFromString(raw,'application/xhtml+xml'), xml = true;
+  if(doc.querySelector('parsererror')){ doc = new DOMParser().parseFromString(raw,'text/html'); xml = false; }
+  const body = doc.querySelector('body') || doc.documentElement;
+  return {item, doc, body, xml};
+}
+
+async function chapterHTML(idx){
+  const {item, doc, body, xml} = await loadChapterDoc(idx);
+  const styles = [];
+  for(const n of doc.querySelectorAll('link[rel~="stylesheet"], style')){
+    try{
+      if(n.localName === 'link'){
+        const href = n.getAttribute('href'); if(!href || /^https?:/.test(href)) continue;
+        const p = resolvePath(item.path, href).path;
+        const t = await book.zip.text(p);
+        if(t) styles.push(await processCSS(t, p));
+      }else styles.push(await processCSS(n.textContent, item.path));
+    }catch(e){}
+  }
+  body.querySelectorAll('script,iframe,object,embed,form').forEach(e => e.remove());
+  for(const el of body.querySelectorAll('*')){
+    for(const a of [...el.attributes]) if(/^on/i.test(a.name)) el.removeAttribute(a.name);
+  }
+  for(const el of body.querySelectorAll('img,image')){
+    el.removeAttribute('srcset');
+    for(const attr of ['src','href','xlink:href']){
+      const v = el.getAttribute(attr);
+      if(!v || /^(data:|blob:|https?:)/.test(v)) continue;
+      const u = await blobURL(resolvePath(item.path, v).path);
+      if(u) el.setAttribute(attr, u);
+    }
+  }
+  let html = body.innerHTML;
+  if(xml) html = html.replace(/<([A-Za-z][\w:-]*)((?:\s[^<>]*?)?)\s*\/>/g,
+    (m,tag,attrs) => VOID.has(tag.toLowerCase()) ? m : `<${tag}${attrs}></${tag}>`);
+  const v0 = S.mode === 'vertical' ? true : S.mode === 'horizontal' ? false : null;
+  return `<!DOCTYPE html><html lang="${book.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>${BASE_CSS}</style>${styles.map(s=>`<style>${s}</style>`).join('')}<style id="u">${userCSS(v0)}</style></head><body>${html}</body></html>`;
+}
+
+/* ---------- 位置の扱い（テキスト位置で保存するので端末が変わっても復元できる） ---------- */
+const frame = $('#frame');
+const fdoc = () => frame.contentDocument;
+
+function detectVert(d){
+  const w = d.defaultView;
+  const r = w.getComputedStyle(d.documentElement).writingMode || '';
+  const b = w.getComputedStyle(d.body).writingMode || '';
+  return /^(vertical|sideways)/.test(r) || /^(vertical|sideways)/.test(b);
+}
+function applyCSS(d){
+  const u = d.getElementById('u'); let v;
+  if(S.mode === 'vertical') v = true;
+  else if(S.mode === 'horizontal') v = false;
+  else { u.textContent = userCSS(null); v = detectVert(d); }
+  u.textContent = userCSS(v);
+  vert = S.mode === 'auto' ? detectVert(d) : v;
+}
+function M(){
+  const d = fdoc(), se = d && d.scrollingElement;
+  if(!se) return {pg:false, pos:0, max:0, span:1, pages:1, page:0, step:1, h:true};
+  if(paged()){
+    const h = !vert, step = Math.max(1, h ? se.clientWidth : se.clientHeight), size = h ? se.scrollWidth : se.scrollHeight;
+    const pages = Math.max(1, Math.ceil(size/step - 0.02)), pos = h ? se.scrollLeft : se.scrollTop;
+    return {pg:true, h, step, pages, page:Math.min(pages-1, Math.max(0, Math.round(pos/step))), pos};
+  }
+  if(vert) return {pg:false, pos:-se.scrollLeft, max:Math.max(0,se.scrollWidth-se.clientWidth), span:se.clientWidth, pages:1, page:0};
+  return {pg:false, pos:se.scrollTop, max:Math.max(0,se.scrollHeight-se.clientHeight), span:se.clientHeight, pages:1, page:0};
+}
+function setPage(k, smooth){
+  const se = fdoc().scrollingElement, m = M();
+  k = Math.max(0, Math.min(m.pages-1, k));
+  const o = {behavior: smooth && S.anim !== 'none' ? 'smooth' : 'auto'};
+  o[m.h ? 'left' : 'top'] = k * m.step; se.scrollTo(o);
+}
+function setPos(p, smooth){
+  const se = fdoc().scrollingElement, o = {behavior: smooth ? 'smooth' : 'auto'};
+  if(vert) o.left = -p; else o.top = p;
+  se.scrollTo(o);
+}
+function caretAt(d, x, y, dx, dy){
+  for(let k = 0; k < 8; k++){
+    const px = x + dx*k*12, py = y + dy*k*12; let r = null;
+    if(d.caretRangeFromPoint) r = d.caretRangeFromPoint(px, py);
+    else if(d.caretPositionFromPoint){ const p = d.caretPositionFromPoint(px, py); if(p){ r = d.createRange(); r.setStart(p.offsetNode, p.offset); r.collapse(true); } }
+    if(r && r.startContainer.nodeType === 3 && d.body.contains(r.startContainer)) return r;
+  }
+  return null;
+}
+function offsetOf(d, node, off){
+  const r = d.createRange(); r.setStart(d.body, 0); r.setEnd(node, off); return r.toString().length;
+}
+function pageSpan(d){
+  const g = geom(vert);
+  const a = vert ? caretAt(d, g.W-g.padX-8, g.padY+8, -1, 0) : caretAt(d, g.padX+8, g.padY+8, 0, 1);
+  const z = vert ? caretAt(d, g.padX+8, g.H-g.padY-8, 1, 0) : caretAt(d, g.W-g.padX-8, g.H-g.padY-8, 0, -1);
+  const s = a ? offsetOf(d, a.startContainer, a.startOffset) : null;
+  let e = z ? offsetOf(d, z.startContainer, z.startOffset) : null;
+  if(s != null && (e == null || e <= s)) e = s + 1200;
+  return {s, e};
+}
+function pointAt(d, off){
+  const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n, acc = 0, last = null;
+  while((n = w.nextNode())){
+    const L = n.data.length;
+    if(off < acc + L) return {node:n, offset:Math.max(0, off - acc)};
+    acc += L; last = n;
+  }
+  return last ? {node:last, offset:last.data.length} : null;
+}
+function gotoRange(r, smooth){
+  const d = fdoc(), se = d.scrollingElement, g = geom(vert);
+  const r2 = r.cloneRange(), n = r2.startContainer;
+  if(n.nodeType === 3 && r2.collapsed){
+    if(r2.startOffset < n.data.length) r2.setEnd(n, r2.startOffset + 1);
+    else if(r2.startOffset > 0) r2.setStart(n, r2.startOffset - 1);
+  }
+  const rect = r2.getClientRects()[0] || r2.getBoundingClientRect();
+  if(paged()){
+    const m = M(), x = m.h ? rect.left + se.scrollLeft : rect.top + se.scrollTop;
+    setPage(Math.floor((x + 2) / m.step), smooth);
+  }else if(vert) se.scrollLeft += rect.right - (g.W - g.padX);
+  else se.scrollTop += rect.top - g.padY;
+}
+function setOff(off, smooth){
+  const d = fdoc(), p = pointAt(d, off); if(!p) return;
+  const r = d.createRange(); r.setStart(p.node, p.offset); r.collapse(true); gotoRange(r, smooth);
+}
+function currentOff(d){ const s = pageSpan(d); return s.s; }
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+/* ---------- 章の表示 ---------- */
+async function showChapter(i, opt = {}){
+  if(!book) return;
+  if(i < 0){ toast('最初のページです'); return; }
+  if(i >= book.spine.length){ toast('最後のページです'); return; }
+  hideDict(); hideSelbar();
+  const token = ++loadToken;
+  let html;
+  try{ html = await chapterHTML(i); }
+  catch(e){ html = `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:2em">この章を表示できませんでした。<br><small>${String(e.message||e)}</small></body></html>`; }
+  if(token !== loadToken) return;
+  await new Promise(res => { frame.onload = res; frame.srcdoc = html; });
+  if(token !== loadToken) return;
+  cur = i;
+  const d = fdoc();
+  applyCSS(d);
+  for(const h of hls) if(h.i === i) try{ wrapOffsets(d, h.s, h.e, HLC[h.c] || 'hl-y', h.id); }catch(e){}
+  setupFrame(d);
+  await Promise.race([
+    Promise.all([...d.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))),
+    new Promise(r => setTimeout(r, 1500))
+  ]);
+  await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+  const len = d.body.textContent.length;
+  if(opt.end){
+    if(paged()) setPage(M().pages - 1); else setPos(M().max);
+  }else if(opt.off != null) setOff(opt.off);
+  else if(opt.frag){
+    const el = d.getElementById(opt.frag) || d.querySelector(`[name="${CSS.escape(opt.frag)}"]`);
+    if(el){ const r = d.createRange(); r.selectNodeContents(el); r.collapse(true); gotoRange(r); }
+  }else if(opt.frac) setOff(Math.floor(opt.frac * len));
+  if(opt.sel != null && opt.off != null){
+    const a = pointAt(d, opt.off), b = pointAt(d, opt.off + opt.sel);
+    if(a && b){ const r = d.createRange(); r.setStart(a.node, a.offset); r.setEnd(b.node, b.offset); ownSelect(d, r); }
+  }
+  updateProgress();
+}
+
+let ownText = '', ownSel = 0, selT = 0, lastSwipe = 0, lastWheel = 0, lastTurn = 0, lpFired = false;
+function ownSelect(d, r){ ownSel = Date.now(); const s = d.getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+function setupFrame(d){
+  d.addEventListener('click', e => {
+    if(lpFired){ lpFired = false; return; }
+    if(Date.now() - lastSwipe < 350) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if(a){ e.preventDefault(); handleLink(a.getAttribute('href')); return; }
+    const sel = d.getSelection();
+    const x = e.clientX / frame.clientWidth;
+    if(S.tap === 'swipe'){
+      if(sel && !sel.isCollapsed && String(sel).trim()){ sel.removeAllRanges(); hideDict(); return; }
+      hideSelbar();
+      if(dictOpen) hideDict(); else toggleBars();
+      return;
+    }
+    const edge = S.tap === 'zone' ? (+S.edge || 20) / 100 : 0.28;
+    if(S.tap === 'zone' && (x < edge || x > 1 - edge)){
+      hideDict(); hideSelbar(); sel.removeAllRanges();
+      turn(x < edge ? (vert ? 1 : -1) : (vert ? -1 : 1)); return;
+    }
+    if(S.tap === 'zone' || S.tap === 'lookup'){
+      const w = wordAt(d, e.clientX, e.clientY);
+      if(w){ ownSelect(d, w.range); lookup(w, e.clientY / frame.clientHeight); return; }
+      hideDict();
+    }else{
+      if(sel && !sel.isCollapsed && String(sel).trim()) return;
+      hideDict();
+    }
+    hideSelbar();
+    if(x < edge) turn(vert ? 1 : -1);
+    else if(x > 1 - edge) turn(vert ? -1 : 1);
+    else toggleBars();
+  });
+  d.addEventListener('scroll', () => {
+    if(dictOpen) hideDict();
+    cancelAnimationFrame(setupFrame.raf); setupFrame.raf = requestAnimationFrame(updateProgress);
+  }, {passive:true});
+  d.addEventListener('wheel', e => {
+    if(paged()){
+      e.preventDefault();
+      const now = Date.now(); if(now - lastWheel < 320) return; lastWheel = now;
+      const dd = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if(Math.abs(dd) < 4) return; turn(dd > 0 ? 1 : -1);
+    }else if(vert && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ e.preventDefault(); d.scrollingElement.scrollLeft -= e.deltaY; }
+  }, {passive:false});
+  d.addEventListener('keydown', onKey);
+  let t0 = null, lp = null, lpPending = null, lpFlushT = null;
+  let dragR = null;
+  const flushLP = () => { clearTimeout(lpFlushT); if(dragR){ const r = dragR; dragR = null; lpPending = null; lookupRange(r, 'full'); return; } if(lpPending){ const p = lpPending; lpPending = null; lookup(p.w, p.yf, 'full'); } };
+  const wordEdge = (node, off, fwd) => { const t = node.data || ''; let i = off; if(fwd){ while(i < t.length && /[\p{L}\p{N}'’-]/u.test(t[i])) i++; } else { while(i > 0 && /[\p{L}\p{N}'’-]/u.test(t[i-1])) i--; } return i; };
+  const dragSel = (x, y) => {
+    if(!lpPending && !dragR) return;
+    const base = dragR ? dragR.base : lpPending.w.range;
+    let c = d.caretRangeFromPoint ? d.caretRangeFromPoint(x, y) : null;
+    if(!c || !c.startContainer || c.startContainer.nodeType !== 3) return;
+    const n = c.startContainer, r = d.createRange();
+    if(base.comparePoint(n, c.startOffset) === 1 || (base.comparePoint(n, c.startOffset) === 0 && false)){
+      r.setStart(base.startContainer, base.startOffset); r.setEnd(n, wordEdge(n, c.startOffset, true));
+    }else if(base.comparePoint(n, c.startOffset) === -1){
+      r.setStart(n, wordEdge(n, c.startOffset, false)); r.setEnd(base.endContainer, base.endOffset);
+    }else { r.setStart(base.startContainer, base.startOffset); r.setEnd(base.endContainer, base.endOffset); }
+    clearTimeout(lpFlushT); hideSelbar(); ownSelect(d, r);
+    r.base = base; dragR = r; dragR.base = base;
+  };
+  ['touchend','touchcancel','pointerup','pointercancel','mouseup'].forEach(ev => { d.addEventListener(ev, () => setTimeout(flushLP, 30), {passive:true}); document.addEventListener(ev, () => setTimeout(flushLP, 30), {passive:true}); });
+  const lpCancel = () => { if(lp){ clearTimeout(lp.timer); lp = null; } };
+  d.addEventListener('touchstart', e => {
+    lpFired = false; lpCancel();
+    t0 = e.touches.length === 1 ? {x:e.touches[0].clientX, y:e.touches[0].clientY} : null;
+    if(t0 && S.tap !== 'page'){
+      const x0 = t0.x, y0 = t0.y;
+      lp = {x:x0, y:y0, timer:setTimeout(() => {
+        const w = wordAt(d, x0, y0); lp = null; if(!w) return;
+        lpFired = true; lastSwipe = Date.now(); hideSelbar(); ownSelect(d, w.range); lpPending = {w, yf:y0 / frame.clientHeight}; clearTimeout(lpFlushT); lpFlushT = setTimeout(() => { const p = lpPending; lpPending = null; if(p){ ownText = p.w.word; showSelbar(p.w.range); } }, 1100);
+      }, 420)};
+    }
+  }, {passive:true});
+  d.addEventListener('touchcancel', lpCancel, {passive:true});
+  d.addEventListener('touchmove', e => { if(lp && e.touches[0] && Math.hypot(e.touches[0].clientX - lp.x, e.touches[0].clientY - lp.y) > 10) lpCancel(); });
+  d.addEventListener('touchmove', e => { if(lpFired && e.touches[0]){ if(e.cancelable) e.preventDefault(); dragSel(e.touches[0].clientX, e.touches[0].clientY); return; } if(paged() && e.cancelable && !(d.getSelection() && !d.getSelection().isCollapsed)) e.preventDefault(); }, {passive:false});
+  d.addEventListener('touchend', e => {
+    lpCancel();
+    if(lpFired){ t0 = null; return; }
+    if(!t0 || !paged()) { t0 = null; return; }
+    const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      lastSwipe = Date.now(); turn(vert ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1));
+    }else if(vert && Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5){
+      lastSwipe = Date.now(); turn(dy < 0 ? 1 : -1);
+    }
+  }, {passive:true});
+  d.addEventListener('selectionchange', () => {
+    if(Date.now() - ownSel > 400) ownText = '';
+    if(lpPending && Date.now() - ownSel > 400){ lpPending = null; clearTimeout(lpFlushT); }
+    clearTimeout(selT);
+    selT = setTimeout(() => {
+      if(Date.now() - ownSel < 700) return;
+      if(ownText && String(d.getSelection()).replace(/\s+/g,' ').trim() === ownText) return;
+      const sl = d.getSelection();
+      if(!sl || sl.isCollapsed || !String(sl).trim()){ hideSelbar(); return; }
+      const text = String(sl).replace(/\s+/g,' ').trim().slice(0, 80);
+      if(dictOpen && lastW && lastW.word === text) return;
+      hideSelbar(); lookupRange(sl.getRangeAt(0));
+    }, 1600);
+  });
+}
+
+function turn(dir){
+  const now = Date.now(); if(now - lastTurn < 160) return; lastTurn = now;
+  const m = M();
+  if(m.pg){
+    if(dir > 0){ if(m.page >= m.pages - 1) return showChapter(cur + 1); setPage(m.page + 1, true); }
+    else { if(m.page <= 0) return showChapter(cur - 1, {end:true}); setPage(m.page - 1, true); }
+  }else{
+    if(dir > 0){ if(m.pos >= m.max - 2) return showChapter(cur + 1); setPos(Math.min(m.max, m.pos + m.span*0.9), true); }
+    else { if(m.pos <= 2) return showChapter(cur - 1, {end:true}); setPos(Math.max(0, m.pos - m.span*0.9), true); }
+  }
+}
+
+function handleLink(h){
+  if(!h) return;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(h)){ toast('外部リンクは開きません'); return; }
+  const {path, frag} = resolvePath(book.spine[cur].path, h.startsWith('#') ? '#'+h.slice(1) : h);
+  if(h.startsWith('#') || path === book.spine[cur].path){
+    const d = fdoc(), el = d.getElementById(frag);
+    if(el){ const r = d.createRange(); r.selectNodeContents(el); r.collapse(true); gotoRange(r, true); }
+    return;
+  }
+  const i = book.pathIdx.get(path);
+  if(i != null) showChapter(i, {frag});
+}
+
+function tocIndex(){ let k = 0; book.toc.forEach((t,j) => { if(t.idx <= cur) k = j; }); return k; }
+const chapterLabel = i => { let l = ''; book.toc.forEach(t => { if(t.idx <= i) l = t.label; }); return l; };
+
+function updateProgress(){
+  if(!book || !fdoc() || !fdoc().body) return;
+  const d = fdoc(), m = M(), n = book.spine.length;
+  const sp = pageSpan(d), len = d.body.textContent.length || 1;
+  const atStart = m.pg ? m.page <= 0 : m.pos <= 2, atEnd = m.pg ? m.page >= m.pages - 1 : m.pos >= m.max - 2;
+  const f = atStart ? 0 : atEnd ? 1 : (sp.s == null ? 0 : sp.s / len);
+  const overall = Math.min(1, (cur + f) / n), pct = Math.round(overall * 100);
+  const lm = libMeta.get(book.id);
+  if(lm){
+    lm.progress = overall;
+    if(cur === n - 1 && atEnd && lm.status !== 'finished'){ lm.status = 'finished'; lm.finished = Date.now(); toast('最後まで読みました。「読了」にしました'); }
+    else if(lm.status === 'unread' && overall > 0.003) lm.status = 'reading';
+    touchMeta(book.id);
+  }
+  $('#st-pct').textContent = (m.pg ? `${m.page + 1}/${m.pages}　` : '') + pct + '%';
+  $('#pct').textContent = pct + '%';
+  const sl = $('#slider'); if(document.activeElement !== sl) sl.value = Math.round(overall * 1000);
+  $('#st-ch').textContent = chapterLabel(cur);
+  if(sp.s != null) lsSet('epub-pos:' + book.id, {i:cur, off:sp.s, f:sp.s / len});
+  $('#b-bm').classList.toggle('on', sp.s != null && bms.some(b => b.i === cur && b.off >= sp.s && b.off < sp.e));
+}
+
+/* ---------- しおり・ハイライト ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function saveMarks(){ lsSet('epub-bm:' + book.id, bms); lsSet('epub-hl:' + book.id, hls); }
+function toggleBookmark(){
+  const d = fdoc(), sp = pageSpan(d); if(sp.s == null){ toast('この位置にはしおりを付けられません'); return; }
+  const ex = bms.filter(b => b.i === cur && b.off >= sp.s && b.off < sp.e);
+  if(ex.length){ bms = bms.filter(b => !ex.includes(b)); toast('しおりを外しました'); }
+  else{
+    bms.push({id:uid(), i:cur, off:sp.s, label:chapterLabel(cur), snip:d.body.textContent.slice(sp.s, sp.s + 50).replace(/\s+/g,' ').trim(), time:Date.now()});
+    toast('しおりを付けました');
+  }
+  saveMarks(); updateProgress();
+}
+function wrapOffsets(d, s, e, cls, id){
+  const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), segs = []; let n, acc = 0;
+  while((n = w.nextNode())){
+    const L = n.data.length, a = Math.max(s, acc) - acc, b = Math.min(e, acc + L) - acc;
+    if(b > a && n.parentElement && !n.parentElement.closest('rt,rp')) segs.push([n, a, b]);
+    acc += L; if(acc >= e) break;
+  }
+  for(const [n2, a, b] of segs){
+    const r = d.createRange(); r.setStart(n2, a); r.setEnd(n2, b);
+    const m = d.createElement('mark'); m.className = 'hl ' + cls; m.dataset.id = id; r.surroundContents(m);
+  }
+}
+function addHighlight(s, e, c){
+  const d = fdoc(); if(e <= s) return null;
+  const h = {id:uid(), i:cur, s, e, c, text:d.body.textContent.slice(s, e).replace(/\s+/g,' ').trim().slice(0, 200), label:chapterLabel(cur), time:Date.now()};
+  hls.push(h); wrapOffsets(d, s, e, HLC[c], h.id); saveMarks(); return h;
+}
+function removeHighlight(id){
+  hls = hls.filter(h => h.id !== id); saveMarks();
+  const d = fdoc();
+  if(d) d.querySelectorAll(`mark[data-id="${id}"]`).forEach(m => { const p = m.parentNode; while(m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+}
+const hlAt = (s, e) => hls.find(h => h.i === cur && h.s < e && h.e > s);
+
+function showSelbar(range){
+  const rect = range.getBoundingClientRect(), fr = frame.getBoundingClientRect(), bar = $('#selbar');
+  bar.classList.remove('hidden');
+  const bw = bar.offsetWidth, bh = bar.offsetHeight;
+  let x = fr.left + rect.left + rect.width/2 - bw/2; x = Math.max(8, Math.min(innerWidth - bw - 8, x));
+  let y = fr.top + rect.top - bh - 10; if(y < 60) y = fr.top + rect.bottom + 14;
+  bar.style.left = x + 'px'; bar.style.top = y + 'px';
+  showSelbar.range = range.cloneRange();
+}
+function hideSelbar(){ $('#selbar').classList.add('hidden'); }
+document.querySelectorAll('#selbar button.c').forEach(b => b.onclick = () => {
+  const r = showSelbar.range, d = fdoc(); if(!r) return;
+  const s = offsetOf(d, r.startContainer, r.startOffset), e = s + r.toString().length;
+  const sel = d.getSelection(); sel.removeAllRanges(); hideSelbar();
+  addHighlight(s, e, b.dataset.c); toast('ハイライトしました');
+});
+function lookupRange(r, mode){
+  const d = fdoc(); if(!r || !d) return;
+  const text = r.toString().replace(/\s+/g,' ').trim().slice(0, 80); if(!text) return;
+  const s = offsetOf(d, r.startContainer, r.startOffset);
+  const full = d.body.textContent.replace(/\s+/g,' ');
+  const rect = r.getBoundingClientRect();
+  lookup({word:text, range:r.cloneRange(), sentence:sentenceAt(full, Math.min(full.length, s))}, rect.top / frame.clientHeight, mode || 'full');
+}
+$('#sb-look').onclick = () => { hideSelbar(); lookupRange(showSelbar.range); };
+$('#sb-x').onclick = () => { const d = fdoc(); if(d) d.getSelection().removeAllRanges(); hideSelbar(); };
+
+/* ---------- 本文検索 ---------- */
+const textCache = new Map();
+async function chapterText(i){
+  if(textCache.has(i)) return textCache.get(i);
+  const {body} = await loadChapterDoc(i);
+  body.querySelectorAll('script,iframe,object,embed,form').forEach(e => e.remove());
+  const t = body.textContent; textCache.set(i, t); return t;
+}
+let searchToken = 0;
+async function searchBook(q){
+  const token = ++searchToken, box = $('#reslist'); box.innerHTML = '';
+  q = q.trim(); if(!q) return;
+  const ql = q.toLowerCase(); let total = 0;
+  const status = document.createElement('div'); status.className = 'empty'; status.textContent = '検索中…'; box.appendChild(status);
+  for(let i = 0; i < book.spine.length && total < 300; i++){
+    let t; try{ t = await chapterText(i); }catch(e){ continue; }
+    if(token !== searchToken) return;
+    const tl = t.toLowerCase(); let pos = 0, c = 0;
+    while(c < 25 && (pos = tl.indexOf(ql, pos)) >= 0){
+      const row = document.createElement('div'); row.className = 'item';
+      const m = document.createElement('button'); m.className = 'm';
+      const sm = document.createElement('small'); sm.textContent = chapterLabel(i) || `セクション ${i+1}`;
+      const a = t.slice(Math.max(0, pos - 24), pos).replace(/\s+/g,' '), b = t.slice(pos + q.length, pos + q.length + 40).replace(/\s+/g,' ');
+      const mk = document.createElement('mark'); mk.textContent = t.slice(pos, pos + q.length);
+      m.append(sm, a, mk, b);
+      const off = pos; m.onclick = () => { closePanels(); toggleBars(false); showChapter(i, {off, sel:q.length}); };
+      row.appendChild(m); box.insertBefore(row, status); pos += q.length; c++; total++;
+    }
+  }
+  if(token !== searchToken) return;
+  status.textContent = total ? `${total}件${total >= 300 ? '以上' : ''}` : '見つかりませんでした';
+}
+$('#q').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); e.target.blur(); searchBook(e.target.value); } });
+$('#b-search').onclick = () => { openPanel('#srchp'); $('#q').focus(); };
+
+/* ---------- しおり一覧 ---------- */
+function renderMarks(){
+  const box = $('#marklist'); box.innerHTML = '';
+  const add = (title) => { const h = document.createElement('div'); h.className = 'sechd'; h.textContent = title; box.appendChild(h); };
+  add(`しおり（${bms.length}）`);
+  if(!bms.length){ const e = document.createElement('div'); e.className = 'empty'; e.textContent = '上のバーのしおりアイコンでしおりを付けられます'; box.appendChild(e); }
+  [...bms].sort((a,b) => a.i - b.i || a.off - b.off).forEach(b => {
+    const row = document.createElement('div'); row.className = 'item';
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = '#e0453a';
+    const m = document.createElement('button'); m.className = 'm';
+    const sm = document.createElement('small'); sm.textContent = b.label || `セクション ${b.i+1}`; m.append(sm, b.snip || '');
+    m.onclick = () => { closePanels(); toggleBars(false); showChapter(b.i, {off:b.off}); };
+    const x = document.createElement('button'); x.className = 'x'; x.innerHTML = ICON.x;
+    x.onclick = () => { bms = bms.filter(z => z !== b); saveMarks(); renderMarks(); updateProgress(); };
+    row.append(dot, m, x); box.appendChild(row);
+  });
+  add(`ハイライト（${hls.length}）`);
+  if(!hls.length){ const e = document.createElement('div'); e.className = 'empty'; e.textContent = '文字を選択してハイライトを付けられます。辞書カードのハイライトボタンでも付けられます'; box.appendChild(e); }
+  [...hls].sort((a,b) => a.i - b.i || a.s - b.s).forEach(h => {
+    const row = document.createElement('div'); row.className = 'item';
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = HLDOT[h.c] || '#ffd60a';
+    const m = document.createElement('button'); m.className = 'm';
+    const sm = document.createElement('small'); sm.textContent = h.label || `セクション ${h.i+1}`; m.append(sm, h.text);
+    m.onclick = () => { closePanels(); toggleBars(false); showChapter(h.i, {off:h.s}); };
+    const x = document.createElement('button'); x.className = 'x'; x.innerHTML = ICON.x;
+    x.onclick = () => { removeHighlight(h.id); renderMarks(); };
+    row.append(dot, m, x); box.appendChild(row);
+  });
+}
+$('#b-marks').onclick = () => { renderMarks(); openPanel('#markp'); };
+$('#b-bm').onclick = toggleBookmark;
+
+/* ---------- 単語タップ・辞書 ---------- */
+const segs = {};
+function segmenter(g){
+  const k = book.lang + g;
+  if(segs[k] === undefined){ try{ segs[k] = new Intl.Segmenter(book.lang, {granularity:g}); }catch(e){ segs[k] = null; } }
+  return segs[k];
+}
+function wordAt(d, x, y){
+  let r = null;
+  if(d.caretRangeFromPoint) r = d.caretRangeFromPoint(x, y);
+  else if(d.caretPositionFromPoint){ const p = d.caretPositionFromPoint(x, y); if(p){ r = d.createRange(); r.setStart(p.offsetNode, p.offset); r.collapse(true); } }
+  if(!r || !r.startContainer || r.startContainer.nodeType !== 3) return null;
+  const node = r.startContainer, text = node.data;
+  if(node.parentElement && node.parentElement.closest('rt,rp,script,style')) return null;
+  const sg = segmenter('word');
+  const spans = [];
+  if(sg){ for(const s of sg.segment(text)) if(s.isWordLike) spans.push([s.index, s.index + s.segment.length]); }
+  else { const re = /[\p{L}\p{N}'’-]+/gu; let m; while((m = re.exec(text))) spans.push([m.index, m.index + m[0].length]); }
+  for(const o of [r.startOffset, r.startOffset - 1]){
+    const sp = spans.find(s => o >= s[0] && o < s[1]);
+    if(!sp) continue;
+    const range = d.createRange(); range.setStart(node, sp[0]); range.setEnd(node, sp[1]);
+    const hit = [...range.getClientRects()].some(q => x >= q.left-4 && x <= q.right+4 && y >= q.top-4 && y <= q.bottom+4);
+    if(!hit) continue;
+    const block = node.parentElement.closest('p,li,blockquote,h1,h2,h3,h4,h5,h6,dd,dt,td,div') || d.body;
+    const pre = d.createRange(); pre.setStart(block, 0); pre.setEnd(node, sp[0]);
+    const full = block.textContent.replace(/\s+/g,' ');
+    const idx = Math.min(full.length, pre.toString().replace(/\s+/g,' ').length);
+    return {word: text.slice(sp[0], sp[1]), range, sentence: sentenceAt(full, idx)};
+  }
+  return null;
+}
+function sentenceAt(text, idx){
+  let out = '';
+  const ss = segmenter('sentence');
+  if(ss){ for(const s of ss.segment(text)) if(idx >= s.index && idx < s.index + s.segment.length){ out = s.segment.trim(); break; } }
+  if(!out) out = text.slice(Math.max(0, idx-80), idx+120).trim();
+  if(out.length > 300){ const k = Math.min(Math.max(0, idx - 150), out.length - 300); out = out.slice(k, k + 300); }
+  return out;
+}
+
+let samplePromise = null, dlPromise = null;
+const cap = name => (window.claude && window.claude.use) ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+const anchorDownloads = {save: async ({filename, data}) => {
+  const blob = data instanceof Blob ? data : new Blob([data], {type:'text/plain;charset=utf-8'});
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
+}};
+const getDownloads = () => dlPromise || (dlPromise = cap('downloads').then(d => d || anchorDownloads));
+
+let dictOpen = false, curLookup = 0, lastW = null, lastYf = 0;
+const memo = new Map();
+const LANGS = {ja:'日本語', en:'英語', de:'ドイツ語', fr:'フランス語', es:'スペイン語', it:'イタリア語', pt:'ポルトガル語', nl:'オランダ語', la:'ラテン語', ru:'ロシア語', zh:'中国語', ko:'韓国語', el:'ギリシャ語', ar:'アラビア語', he:'ヘブライ語', pl:'ポーランド語', sv:'スウェーデン語', tr:'トルコ語'};
+const TTSLANG = {de:'de-DE', en:'en-US', fr:'fr-FR', es:'es-ES', it:'it-IT', pt:'pt-PT', nl:'nl-NL', ru:'ru-RU', ja:'ja-JP', zh:'zh-CN', ko:'ko-KR', el:'el-GR', pl:'pl-PL', sv:'sv-SE', tr:'tr-TR', ar:'ar-SA', he:'he-IL'};
+const langName = c => LANGS[(c||'').slice(0,2).toLowerCase()] || c;
+
+function dictLink(word){
+  const q = encodeURIComponent(word), l = (book.lang||'ja').slice(0,2).toLowerCase();
+  if(l === 'ja') return 'https://www.weblio.jp/content/' + q;
+  if(l === 'en') return 'https://ejje.weblio.jp/content/' + q;
+  if(l === 'de') return 'https://de.wiktionary.org/wiki/' + q;
+  return 'https://ja.wiktionary.org/wiki/' + q;
+}
+function gtURL(text){
+  let sl = (book.lang || 'ja').toLowerCase(); sl = sl.startsWith('zh') ? 'zh-CN' : sl.slice(0,2);
+  const tl = sl === 'ja' ? 'en' : 'ja';
+  return `https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate&text=${encodeURIComponent(text)}`;
+}
+$('#dict').addEventListener('click', e => {
+  const box = $('#dict');
+  if(box.classList.contains('peek') && e.target.id !== 'd-x'){ e.preventDefault(); e.stopPropagation(); box.classList.remove('peek'); }
+}, true);
+function hideDict(){ dictOpen = false; curLookup++; $('#dict').classList.add('hidden'); }
+function syncHlBtn(){
+  const d = fdoc(); if(!d || !lastW) return;
+  let on = false;
+  try{ const s = offsetOf(d, lastW.range.startContainer, lastW.range.startOffset); on = !!hlAt(s, s + lastW.word.length); }catch(e){}
+  $('#d-hl').innerHTML = ICON.mark + '<span>' + (on ? 'ハイライト解除' : 'ハイライト') + '</span>';
+}
+function fillDict(w, info, entry){
+  $('#d-word').textContent = (info && info.lemma && info.lemma !== w.word) ? `${w.word}（${info.lemma}）` : w.word;
+  $('#d-read').textContent = (info && info.reading) || '';
+  const pos = $('#d-pos'); pos.textContent = (info && info.pos) || ''; pos.classList.toggle('hidden', !(info && info.pos));
+  const mean = $('#d-mean'); mean.classList.remove('dots');
+  mean.textContent = '';
+  if(info && info.src === 'ejdict') renderEJ(mean, info.full); else if(info && info.src === 'pack') renderPack(mean, info); else mean.textContent = info ? (info.meaning || '') : '';
+  renderGram($('#d-gram'), info);
+  $('#d-note').textContent = (info && info.note) || '';
+  const ctx = $('#d-ctx'), sen = $('#d-sen');
+  ctx.classList.toggle('hidden', !w.sentence);
+  sen.textContent = '';
+  const k = w.sentence.indexOf(w.word);
+  if(k >= 0){ sen.append(w.sentence.slice(0,k)); const b = document.createElement('b'); b.textContent = w.word; sen.append(b, w.sentence.slice(k + w.word.length)); }
+  else sen.textContent = w.sentence;
+  $('#d-tr').textContent = (info && info.translation) || '';
+  $('#d-link').href = dictLink((info && info.lemma) || w.word);
+  $('#d-gt').href = gtURL(w.word); $('#d-gts').href = gtURL(w.sentence || w.word);
+  $('#d-gts').classList.toggle('hidden', !w.sentence); $('#d-says').classList.toggle('hidden', !w.sentence);
+  $('#d-cnt').textContent = entry ? `${entry.count}回目 ・ 単語帳に保存済み` : '';
+  syncHlBtn();
+}
+async function lookup(w, yf, force){
+  lastW = w; lastYf = yf;
+  const token = ++curLookup;
+  dictOpen = true;
+  const box = $('#dict'); box.classList.remove('hidden'); box.classList.toggle('top', yf > 0.5); box.classList.toggle('peek', force === 'peek');
+  fillDict(w, null, null);
+  const lang = (book.lang || '').slice(0, 2).toLowerCase();
+  const key = w.word + '\u0000' + w.sentence;
+  let info = memo.get(key);
+  if(!info){
+    $('#d-mean').textContent = '調べています'; $('#d-mean').classList.add('dots');
+    try{
+      if(lang === 'en'){ const dict = await loadEJ(); info = dict && enLookup(w.word); }
+      else if(OFFLINE.has(lang)) info = await packLookup(w, lang);
+    }catch(e){ info = null; }
+    if(token !== curLookup) return;
+    if(info) memo.set(key, info);
+  }
+  const entry = recordVocab(w, info || null, chapterLabel(cur));
+  fillDict(w, info || null, entry);
+  if(!info){
+    $('#d-mean').textContent = lang === 'ja' ? '日本語の辞書は内蔵していません。下のリンクで調べられます（履歴には残ります）。'
+      : OFFLINE.has(lang) || lang === 'en' ? 'この辞書には載っていませんでした（固有名詞・熟語・珍しい活用形など）。下のリンクで調べられます。'
+      : `${langName(book.lang)}の内蔵辞書はまだありません。下のリンクで調べられます（履歴には残ります）。`;
+  }
+}
+$('#d-hl').onclick = () => {
+  const d = fdoc(); if(!d || !lastW) return;
+  const s = offsetOf(d, lastW.range.startContainer, lastW.range.startOffset), e = s + lastW.word.length;
+  const ex = hlAt(s, e);
+  if(ex){ removeHighlight(ex.id); toast('ハイライトを解除しました'); }
+  else{ addHighlight(s, e, 'y'); toast('ハイライトしました'); }
+  syncHlBtn();
+};
+
+/* ---------- ドイツ語：名詞の性・複数形・2格（german-nouns / Wiktionary由来・CC BY-SA） ---------- */
+let deNouns = null, deP = null;
+function loadDeNouns(){
+  return deP || (deP = fetch('de-nouns.txt').then(r => { if(!r.ok) throw 0; return r.text(); }).then(t => {
+    const m = new Map();
+    for(const ln of t.split('\n')){ const i = ln.indexOf('\t'); if(i > 0) m.set(ln.slice(0, i), ln.slice(i + 1)); }
+    return (deNouns = m);
+  }).catch(() => { deP = null; return null; }));
+}
+const DE_ART = {m:'der', f:'die', n:'das'}, DE_GEN = {m:'des', f:'der', n:'des'};
+function deNounInfo(lemma, allowCap){
+  if(!deNouns || !lemma) return null;
+  const cands = [lemma]; if(allowCap) cands.push(lemma[0].toUpperCase() + lemma.slice(1));
+  for(const c of cands){
+    const v = deNouns.get(c);
+    if(v) return {lemma:c, vars:v.split(';').map(x => { const [g, pl, ge] = x.split(':'); return {g, pl, ge}; })};
+  }
+  return null;
+}
+function gramText(info){
+  if(!info) return '';
+  if(info.deHit) return info.deHit.vars.map(v => {
+    const r = [`${DE_ART[v.g]} ${info.deHit.lemma}`]; if(v.pl) r.push('複 die ' + v.pl); if(v.ge) r.push(`2格 ${DE_GEN[v.g]} ${v.ge}`); return r.join('・');
+  }).join(' ／ ');
+  return [info.art && info.lemma ? `${info.art} ${info.lemma}` : '', info.gram].filter(Boolean).join('・');
+}
+function artOf(info){
+  if(!info) return '';
+  if(info.deHit) return [...new Set(info.deHit.vars.map(v => DE_ART[v.g]))].join('/');
+  return info.art || '';
+}
+function renderGram(el, info){
+  el.textContent = '';
+  if(!info) return;
+  if(info.deHit){
+    info.deHit.vars.forEach((v, i) => {
+      if(i) el.append(document.createElement('br'));
+      const a = document.createElement('span'); a.className = 'g-' + v.g; a.textContent = DE_ART[v.g];
+      el.append(a, ' ' + info.deHit.lemma);
+      const r = []; if(v.pl) r.push('複 die ' + v.pl); if(v.ge) r.push(`2格 ${DE_GEN[v.g]} ${v.ge}`);
+      if(r.length) el.append(document.createTextNode('　' + r.join('　')));
+    });
+  }else el.textContent = gramText(info);
+}
+
+/* ---------- 多言語の内蔵辞書（オフライン・AI不使用） ---------- */
+const OFFLINE = new Set(['de','fr','ru','es','pt','nl','la']);
+const DE_PREFIX = new Set(['ab','an','auf','aus','bei','ein','fest','fort','her','herab','heran','herauf','heraus','herein','hin','hinaus','hinein','los','mit','nach','nieder','vor','voran','vorbei','vorüber','weg','weiter','wieder','zu','zurück','zusammen','zurecht','um','durch','dar','empor','statt','teil']);
+const filePs = {};
+const fetchTSV = name => filePs[name] || (filePs[name] = fetch(name + '.txt').then(r => { if(!r.ok) throw 0; return r.text(); }).then(t => {
+  const m = new Map(); for(const ln of t.split('\n')){ const i = ln.indexOf('\t'); if(i > 0) m.set(ln.slice(0, i), ln.slice(i + 1)); } return m;
+}).catch(() => { delete filePs[name]; return null; }));
+const shardOf = k => { const c = (k[0] || '').toLowerCase(); return (c >= 'a' && c <= 'z') ? c : '_'; };
+const dictFile = (lang, k) => lang === 'de' ? 'dict-de-' + shardOf(k) : 'dict-' + lang;
+const lemFile = (lang, k) => lang === 'de' ? 'lem-de-' + shardOf(k) : 'lem-' + lang;
+async function rowsFor(lang, k){
+  if(!k) return null;
+  const m = await fetchTSV(dictFile(lang, k)); const v = m && m.get(k);
+  return v ? v.split('§').map(r => { const f = r.split('¦'); return {main:f[0], read:f[1], pos:f[2], sub:f[3], g:f[4]}; }) : null;
+}
+async function lemmaOf(lang, low){ const m = await fetchTSV(lemFile(lang, low)); return (m && m.get(low)) || null; }
+const capFirst = x => x ? x[0].toUpperCase() + x.slice(1) : x;
+async function deCompound(word){
+  if(word.length < 7) return null;
+  const nounish = word[0] !== word[0].toLowerCase();
+  for(let i = 3; i <= word.length - 3; i++){
+    const left = word.slice(0, i), right = word.slice(i);
+    for(const link of ['', 's', 'es', 'n', 'en', 'e', 'er']){
+      if(link && !left.endsWith(link)) continue;
+      const L = link ? left.slice(0, -link.length) : left; if(L.length < 3) continue;
+      const R = await rowsFor('de', nounish ? capFirst(right) : right.toLowerCase()); if(!R) continue;
+      const Lr = (await rowsFor('de', capFirst(L))) || (await rowsFor('de', L.toLowerCase())); if(!Lr) continue;
+      const lw = Lr[0] && /^[A-ZÄÖÜ]/.test(L) ? capFirst(L) : L;
+      return {parts:[{t:capFirst(L), rows:Lr}, {t:nounish ? capFirst(right) : right.toLowerCase(), rows:R}]};
+    }
+  }
+  return null;
+}
+async function deStems(low, nounish){
+  const out = [], push = x => { if(x && x.length >= 2 && !out.includes(x)) out.push(x); };
+  const sufs = ['n','s','e','t','en','em','er','es','st','te','et','est','ste','ten','tet','ere','sten','ster','stes','stem','eren','erem','erer','eres'];
+  const okL = l => l && (nounish || !/^[A-ZÄÖÜ]/.test(l));
+  const unum = x => x.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+  for(const sf of sufs){
+    if(!low.endsWith(sf) || low.length - sf.length < 2) continue;
+    const st = low.slice(0, -sf.length);
+    for(const x of [st, st + 'en', st + 'e', st + 'n', unum(st), unum(st) + 'en']) push(x);
+    if(/(.)\1$/.test(st)) push(st.slice(0, -1));              // z.B. bestimm → bestimmen は上で処理
+    const l2 = await lemmaOf('de', st); if(okL(l2)) push(l2);       // las(en) → las → lesen
+    const l3 = await lemmaOf('de', unum(st)); if(okL(l3)) push(l3);
+  }
+  const g = low.match(/^ge(.+?)(t|et|en)$/);                    // 過去分詞：gearbeitet, gesehen
+  if(g){ push(g[1] + 'en'); push(g[1] + 'n'); const l4 = await lemmaOf('de', low.slice(2)); if(okL(l4)) push(l4); }
+  return out;
+}
+async function packLookup(w, lang){
+  const surf = w.word.replace(/[’‘]/g, "'"), low = surf.toLowerCase();
+  let lemma = await lemmaOf(lang, low), rows = null, used = null, note = '';
+  const cands = [];
+  const add = x => { if(x && !cands.includes(x)) cands.push(x); };
+  if(lang === 'de' && lemma && w.sentence){
+    const tail = w.sentence.slice(w.sentence.indexOf(w.word) + w.word.length);
+    const seg = tail.split(/[,;:.!?…]|\s(?:und|oder|aber|denn|weil|dass|sondern|als|wenn|ob)\s/i)[0].trim();
+    const last = (seg.match(/([A-Za-zäöüß]+)$/) || [])[1];
+    if(last && DE_PREFIX.has(last.toLowerCase()) && seg.length > last.length){
+      const sep = last.toLowerCase() + lemma.toLowerCase();
+      if(await rowsFor('de', sep)){ add(sep); note = `分離動詞：${w.word} … ${last} → ${sep}`; }
+    }
+  }
+  const suspicious = lang === 'de' && lemma && /^[A-ZÄÖÜ]/.test(lemma) && surf[0] === surf[0].toLowerCase();
+  if(!suspicious) add(lemma);
+  add(surf); add(low);
+  for(const c of cands){ rows = await rowsFor(lang, c); if(rows){ used = c; break; } }
+  if(!rows && lang === 'de'){
+    for(const c of await deStems(low, surf[0] !== surf[0].toLowerCase())){ rows = await rowsFor('de', c); if(rows){ used = c; note = note || `${w.word} → ${c}`; break; } }
+    if(!rows && suspicious){ rows = await rowsFor('de', lemma); if(rows) used = lemma; }
+    if(!rows){ rows = await rowsFor('de', capFirst(low)); if(rows) used = capFirst(low); }
+  }
+  let parts = null;
+  if(!rows && lang === 'de'){ const cp = await deCompound(surf); if(cp){ parts = cp.parts; used = surf; note = '複合語：' + parts.map(p => p.t).join(' ＋ '); } }
+  if(!rows && !parts) return null;
+  const top = rows ? rows : parts.flatMap(p => p.rows.slice(0, 1));
+  const label = r => r.main + (r.read ? `（${r.read}）` : '');
+  const info = {src:'pack', lemma: used || lemma || surf, rows, parts, reading: rows && rows[0] ? rows[0].read || '' : '',
+    pos: top[0] && top[0].pos || '', note: note ? note + '\n' : '',
+    meaning: parts ? parts.map(p => `${p.t}＝${label(p.rows[0])}`).join(' ＋ ') : rows.slice(0, 3).map(label).join('／')};
+  if(lang === 'de' && info.lemma && /^[A-ZÄÖÜ]/.test(info.lemma) && !parts){ const h = deNounInfo(info.lemma, false); if(h) info.deHit = h; }
+  info.note += lang === 'de' || lang === 'fr' || lang === 'ru' ? '辞書: JMdict/FreeDict（CC BY-SA）の逆引き' : '辞書: FreeDict＋EJDict（英語経由の対訳）';
+  return info;
+}
+function renderPack(el, info){
+  const row = (r, big) => {
+    const d = document.createElement('div'); d.className = 'pk';
+    const m = document.createElement('span'); m.className = 'pm'; m.textContent = r.main || r.sub;
+    d.appendChild(m);
+    if(r.read){ const x = document.createElement('small'); x.textContent = r.read; d.appendChild(x); }
+    if(r.pos){ const x = document.createElement('small'); x.className = 'pp'; x.textContent = r.pos; d.appendChild(x); }
+    if(r.main && r.sub){ const x = document.createElement('div'); x.className = 'ps'; x.textContent = r.sub; d.appendChild(x); }
+    return d;
+  };
+  el.textContent = '';
+  if(info.parts){
+    for(const p of info.parts){
+      const h = document.createElement('div'); h.className = 'ph'; h.textContent = p.t; el.appendChild(h);
+      p.rows.slice(0, 2).forEach(r => el.appendChild(row(r)));
+    }
+  }else info.rows.forEach(r => el.appendChild(row(r)));
+}
+
+/* ---------- 内蔵英和辞典（EJDict・CC0） ---------- */
+let ejdict = null, ejPromise = null;
+function loadEJ(){
+  return ejPromise || (ejPromise = fetch('ejdict.json').then(r => { if(!r.ok) throw 0; return r.json(); })
+    .then(j => (ejdict = j)).catch(() => { ejPromise = null; return null; }));
+}
+function enCandidates(word){
+  let w = word.replace(/[’‘]/g, "'").toLowerCase().replace(/'s$/, '').replace(/s'$/, 's');
+  const c = [w], add = x => { if(x && x.length > 1 && !c.includes(x)) c.push(x); };
+  const undouble = b => /([b-df-hj-np-tv-z])\1$/.test(b) && add(b.slice(0,-1));
+  if(/ies$/.test(w)) add(w.slice(0,-3) + 'y');
+  if(/(s|x|z|ch|sh)es$/.test(w)) add(w.slice(0,-2));
+  if(/s$/.test(w)) add(w.slice(0,-1));
+  if(/ied$/.test(w)) add(w.slice(0,-3) + 'y');
+  if(/ed$/.test(w)){ add(w.slice(0,-2)); add(w.slice(0,-1)); undouble(w.slice(0,-2)); }
+  if(/ing$/.test(w)){ const b = w.slice(0,-3); add(b); add(b + 'e'); undouble(b); }
+  if(/ier$/.test(w)) add(w.slice(0,-3) + 'y');
+  if(/iest$/.test(w)) add(w.slice(0,-4) + 'y');
+  if(/er$/.test(w)){ add(w.slice(0,-2)); add(w.slice(0,-1)); undouble(w.slice(0,-2)); }
+  if(/est$/.test(w)){ add(w.slice(0,-3)); add(w.slice(0,-2)); undouble(w.slice(0,-3)); }
+  if(/ily$/.test(w)) add(w.slice(0,-3) + 'y');
+  if(/ly$/.test(w)) add(w.slice(0,-2));
+  if(/n't$/.test(w)) add(w.slice(0,-3));
+  return c;
+}
+const IRREG = {better:'good', best:'good', worse:'bad', worst:'bad', being:'be', been:'be', lay:'lie', lain:'lie', lying:'lie', rose:'rise', risen:'rise', hidden:'hide', further:'far', farther:'far', elder:'old', eldest:'old', left:'leave', found:'find', ground:'grind', wound:'wind', bound:'bind', fell:'fall', fallen:'fall', saw:'see', shone:'shine', slung:'sling', swung:'swing', wrung:'wring', strove:'strive', dove:'dive', leapt:'leap', dwelt:'dwell', knelt:'kneel', spelt:'spell', lit:'light', fled:'flee', sped:'speed', wove:'weave', woven:'weave', froze:'freeze', frozen:'freeze', stole:'steal', stolen:'steal', swore:'swear', sworn:'swear', tore:'tear', torn:'tear', drove:'drive', driven:'drive', rode:'ride', ridden:'ride', strode:'stride', smote:'smite'};
+function enLookup(word){
+  const norm = word.replace(/[’‘]/g, "'");
+  let key = null, raw = null;
+  const ir0 = IRREG[norm.toLowerCase()];
+  if(ejdict[norm]){ key = norm; raw = ejdict[norm]; }
+  else if(ir0 && ejdict[ir0]){ key = ir0; raw = ejdict[ir0]; }
+  else for(const c of enCandidates(word)){ if(ejdict[c]){ key = c; raw = ejdict[c]; break; } }
+  const ir = IRREG[norm.toLowerCase()];
+  if(!raw && ir && ejdict[ir]){ key = ir; raw = ejdict[ir]; }
+  if(!raw) return null;
+  let full = raw, note = '', lemma = key;
+  if(raw.startsWith('=')){ const b = raw.slice(1).trim(); if(ejdict[b]){ lemma = b; full = ejdict[b]; note = `${key} = ${b}`; } }
+  const INF = '(?:過去分詞|過去・過去分詞|過去形?|現在分詞|三人称単数現在|複数形?|比較級|最上級)';
+  let m = raw.match(new RegExp("^([A-Za-z'-]+)\\s*(?:[(（][^)）]*[)）])?\\s*の\\s*" + INF))
+       || raw.match(new RegExp("^[(（]『?([A-Za-z'-]+)』?\\s*の\\s*" + INF));
+  if(m){
+    const base = ejdict[m[1]] ? m[1] : (ejdict[m[1].toLowerCase()] ? m[1].toLowerCase() : null);
+    if(base){ lemma = base; note = `${word}：${raw.split(' / ')[0].replace(/^[(（]/, '')}`; full = ejdict[base]; }
+  }else{
+    if(key.toLowerCase() !== norm.toLowerCase()) note = `${word} → ${key}`;
+    // 表記そのものが辞書にあっても、活用形の可能性があれば原形の意味も添える（planned→plan, running→run）
+    if(ir && ir !== key && ejdict[ir]) note += (note ? '\n' : '') + `原形 ${ir}：` + ejdict[ir].split(' / ').slice(0, 3).map(x => x.replace(/[『』]/g, '')).join(' / ');
+    else if(/(ed|ing)$/.test(norm.toLowerCase())) for(const c of enCandidates(word).slice(1)){
+      if(c.length >= 3 && c !== key && ejdict[c] && !ejdict[c].startsWith('=') && !/^[A-Za-z'-]+\s*(?:[(（][^)）]*[)）])?\s*の\s*/.test(ejdict[c])){
+        note += (note ? '\n' : '') + `原形 ${c}：` + ejdict[c].split(' / ').slice(0, 3).map(x => x.replace(/[『』]/g, '')).join(' / ');
+        break;
+      }
+    }
+  }
+  const plain = full.split(' / ').slice(0,4).map(x => x.replace(/[『』]/g,'')).join(' / ');
+  return {lemma, reading:'', pos:'', meaning:plain, full, note: (note ? note + '\n' : '') + '英和辞書: EJDict（パブリックドメイン）', translation:'', src:'ejdict'};
+}
+function renderEJ(el, text){
+  const senses = text.split(' / '), lim = 4; let open = senses.length <= lim;
+  const draw = () => {
+    el.textContent = '';
+    (open ? senses : senses.slice(0, lim)).forEach((sn, i) => {
+      const dv = document.createElement('div'); dv.className = 's'; dv.append(`${i+1}. `);
+      sn.split(/(『[^』]*』)/).forEach(part => {
+        if(/^『.*』$/.test(part)){ const b = document.createElement('b'); b.textContent = part.slice(1,-1); dv.append(b); }
+        else if(part) dv.append(part);
+      });
+      el.append(dv);
+    });
+    if(!open){ const b = document.createElement('button'); b.className = 'more'; b.textContent = `他の${senses.length - lim}件の語義を表示`; b.onclick = () => { open = true; draw(); }; el.append(b); }
+  };
+  draw();
+}
+
+/* ---------- 単語帳（検索履歴） ---------- */
+let vocab = [];
+try{ const v = JSON.parse(localStorage.getItem('epub-vocab')); if(Array.isArray(v)) vocab = v; }catch(e){}
+function saveVocab(){
+  try{ localStorage.setItem('epub-vocab', JSON.stringify(vocab)); }catch(e){}
+  idbSet('vocab', vocab); updateVocabCount();
+}
+function updateVocabCount(){
+  $('#h-voc').innerHTML = ICON.vocab + (vocab.length ? `<em class="cnt">${vocab.length}</em>` : '');
+  $('#v-n').textContent = vocab.length ? `（${vocab.length}語）` : '';
+}
+function recordVocab(w, info, chapter){
+  const lang = book.lang, lemma = (info && info.lemma) || '';
+  const key = (lemma || w.word).toLowerCase();
+  let e = vocab.find(x => x.lang === lang && (x.lemma || x.word).toLowerCase() === key)
+       || vocab.find(x => x.lang === lang && x.word.toLowerCase() === w.word.toLowerCase());
+  const now = Date.now();
+  if(!e){ e = {word:w.word, lemma:'', reading:'', pos:'', meaning:'', note:'', sentence:'', translation:'', book:book.title, chapter:'', lang, count:0, first:now, last:now}; vocab.push(e); }
+  e.count++; e.last = now; e.word = w.word; e.sentence = w.sentence; e.book = book.title; e.chapter = chapter;
+  if(info){
+    for(const k of ['lemma','reading','pos','meaning','translation']) if(info[k]) e[k] = info[k];
+    const nt = [gramText(info), info.note].filter(Boolean).join(' ／ '); if(nt) e.note = nt;
+    const ar = artOf(info); if(ar) e.art = ar;
+  }
+  saveVocab(); return e;
+}
+function renderVocab(){
+  const q = $('#v-q').value.trim().toLowerCase();
+  const langs = [...new Set(vocab.map(e => (e.lang || '').slice(0, 2).toLowerCase()))].filter(Boolean);
+  const vl = $('#v-lang'), keep = vl.value;
+  vl.classList.toggle('hidden', langs.length < 2);
+  if(langs.length >= 2){
+    vl.innerHTML = '<option value="">すべての言語</option>' + langs.map(l => `<option value="${l}">${langName(l)}</option>`).join('');
+    vl.value = langs.includes(keep) ? keep : '';
+  }
+  const lf = langs.length >= 2 ? vl.value : '';
+  const list = [...vocab].sort((a,b) => b.last - a.last)
+    .filter(e => !lf || (e.lang || '').slice(0, 2).toLowerCase() === lf)
+    .filter(e => !q || [e.word,e.lemma,e.meaning,e.sentence,e.reading,e.book,e.note].join(' ').toLowerCase().includes(q));
+  const box = $('#v-list'); box.innerHTML = '';
+  if(!list.length){
+    const d = document.createElement('div'); d.className = 'v-empty';
+    d.textContent = vocab.length ? '該当する単語がありません' : 'まだ単語がありません。本を開いて、気になる単語をタップすると、ここに履歴が貯まります。';
+    box.appendChild(d); return;
+  }
+  for(const e of list){
+    const it = document.createElement('div'); it.className = 'v-item';
+    const m = document.createElement('div'); m.className = 'm';
+    const w = document.createElement('div'); w.className = 'w'; w.textContent = (e.art ? e.art + ' ' : '') + (e.lemma && e.lemma !== e.word ? `${e.lemma}` : e.word);
+    const sm = document.createElement('small'); sm.textContent = [langs.length >= 2 ? langName(e.lang) : '', e.reading, e.pos, e.count > 1 ? `×${e.count}` : ''].filter(Boolean).join(' ・ '); w.appendChild(sm);
+    const dd = document.createElement('div'); dd.className = 'd'; dd.textContent = e.meaning || '（意味は未取得）';
+    const c = document.createElement('div'); c.className = 'c'; c.textContent = [e.sentence, `— ${e.book}`].filter(Boolean).join('  ');
+    m.append(w, dd, c);
+    const x = document.createElement('button'); x.className = 'x'; x.innerHTML = ICON.x; x.setAttribute('aria-label','削除');
+    x.onclick = () => { vocab.splice(vocab.indexOf(e), 1); saveVocab(); renderVocab(); };
+    it.append(m, x); box.appendChild(it);
+  }
+}
+function showVocab(){ hideDict(); $('#vocab').classList.remove('hidden'); $('#v-q').value = ''; renderVocab(); updateVocabCount(); }
+
+const COLS = [['word','単語'],['lemma','原形'],['art','冠詞'],['reading','読み'],['pos','品詞'],['meaning','意味'],['note','補足'],['sentence','例文'],['translation','例文の訳'],['book','書名'],['chapter','章'],['lang','言語'],['count','回数'],['first','初回'],['last','最終']];
+const fmtT = t => new Date(t).toLocaleString('sv-SE');
+let xl = '';
+const vlist = () => !xl ? vocab : vocab.filter(e => (e.lang || '').slice(0, 2).toLowerCase() === xl);
+function rowsOf(){ return [...vlist()].sort((a,b) => a.first - b.first).map(e => COLS.map(([k]) => (k === 'first' || k === 'last') ? fmtT(e[k]) : (e[k] == null ? '' : e[k]))); }
+const csvCell = v => { v = String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; };
+function toCSV(){ return [COLS.map(c => c[1]), ...rowsOf()].map(r => r.map(csvCell).join(',')).join('\r\n'); }
+async function saveFile(name, data){
+  if(!vocab.length){ toast('単語帳が空です'); return; }
+  try{
+    const dl = await getDownloads(); if(!dl) throw {code:'unavailable'};
+    await dl.save({filename:name, data});
+    toast('保存しました');
+  }catch(e){
+    const c = e && e.code;
+    toast(c === 'declined' ? 'キャンセルしました' : (c === 'unavailable' || c === 'host_unavailable') ? 'この環境では保存できません。「コピー」をお使いください' : '保存できませんでした');
+  }
+}
+const stamp = () => new Date().toLocaleDateString('sv-SE');
+const cellWord = e => (e.art ? e.art + ' ' : '') + (((e.lemma || '').trim()) || e.word);
+function uniqWords(){
+  const seen = new Set(), out = [];
+  for(const e of [...vlist()].sort((a, b) => a.first - b.first)){ const k = cellWord(e).toLowerCase(); if(!seen.has(k)){ seen.add(k); out.push(e); } }
+  return out;
+}
+const csvOf = (head, rows) => [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+const tsvCell = x => String(x == null ? '' : x).replace(/[\t\r\n]+/g, ' ');
+const EXPORTS = [
+  {name:'単語のみ', note:'1行に1語（.txt）', ext:'txt', text:() => uniqWords().map(cellWord).join('\n')},
+  {name:'単語のみ（CSV）', note:'表計算で開ける形式', ext:'csv', bom:true, text:() => csvOf(['単語'], uniqWords().map(e => [cellWord(e)]))},
+  {name:'単語＋意味', note:'単語・読み・品詞・意味（CSV）', ext:'csv', bom:true, text:() => csvOf(['単語','読み','品詞','意味'], uniqWords().map(e => [cellWord(e), e.reading || '', e.pos || '', e.meaning || '']))},
+  {name:'暗記カード用（Anki等）', note:'表=単語 / 裏=意味と例文。タブ区切り（.txt）', ext:'txt', text:() => uniqWords().map(e =>
+    [cellWord(e), [e.reading, e.meaning].filter(Boolean).join('　') + (e.sentence ? '<br>' + e.sentence : '')].map(tsvCell).join('\t')).join('\n')},
+  {name:'すべての項目（CSV）', note:'例文・訳・書名・章・回数・日時つき', ext:'csv', bom:true, text:() => toCSV()},
+  {name:'すべて（JSON）', note:'バックアップ向け', ext:'json', text:() => JSON.stringify(vlist().map(e => Object.assign({}, e, {first:fmtT(e.first), last:fmtT(e.last)})), null, 2)}
+];
+function closeExport(){ $('#xsheet').classList.add('hidden'); $('#xs-back').classList.add('hidden'); }
+const vocabLangs = () => [...new Set(vocab.map(e => (e.lang || '').slice(0, 2).toLowerCase()))].filter(Boolean);
+const xlLabel = () => xl ? langName(xl) : '全言語';
+const exName = (ex, label) => `単語帳_${label}_${ex.name.replace(/[（）()]/g, '')}_${stamp()}.${ex.ext}`;
+function openExport(){
+  if(!vocab.length){ toast('単語帳が空です'); return; }
+  const langs = vocabLangs();
+  if(xl && !langs.includes(xl)) xl = '';
+  const sh = $('#xsheet'); sh.innerHTML = '';
+  const h = document.createElement('div'); h.className = 'meta'; h.style.fontSize = '13px';
+  h.textContent = `単語帳の書き出し（${xlLabel()}：${uniqWords().length}語・延べ${vlist().length}回）`; sh.appendChild(h);
+  if(langs.length >= 2){
+    const ch = document.createElement('div'); ch.className = 'xlang';
+    for(const [code, label] of [['', `すべて（${vocab.length}）`], ...langs.map(l => [l, `${langName(l)}（${vocab.filter(e => (e.lang || '').slice(0, 2).toLowerCase() === l).length}）`])]){
+      const b = document.createElement('button'); b.textContent = label; b.className = code === xl ? 'on' : '';
+      b.onclick = () => { xl = code; openExport(); }; ch.appendChild(b);
+    }
+    sh.appendChild(ch);
+  }
+  for(const ex of EXPORTS){
+    const row = document.createElement('div'); row.className = 'xrow';
+    const l = document.createElement('div'); l.className = 'l'; l.append(ex.name);
+    const sm = document.createElement('small'); sm.textContent = ex.note; l.appendChild(sm);
+    const sv = document.createElement('button'); sv.className = 'pri'; sv.textContent = '保存';
+    sv.onclick = () => saveFile(exName(ex, xlLabel()), (ex.bom ? '﻿' : '') + ex.text());
+    const cp = document.createElement('button'); cp.textContent = 'コピー';
+    cp.onclick = async () => { try{ await navigator.clipboard.writeText(ex.text()); toast('コピーしました'); }catch(e){ toast('コピーできませんでした'); } };
+    row.append(l, sv, cp); sh.appendChild(row);
+  }
+  if(langs.length >= 2){
+    const box = document.createElement('div'); box.className = 'xrow';
+    const l = document.createElement('div'); l.className = 'l'; l.append('言語ごとに別ファイルで保存');
+    const sm = document.createElement('small'); sm.textContent = '形式を選ぶと、言語の数だけファイルを保存します'; l.appendChild(sm);
+    const sel = document.createElement('select'); sel.className = 'xsel';
+    EXPORTS.forEach((ex, i) => { const o = document.createElement('option'); o.value = i; o.textContent = ex.name; sel.appendChild(o); });
+    const go = document.createElement('button'); go.className = 'pri'; go.textContent = '保存';
+    go.onclick = async () => {
+      const ex = EXPORTS[+sel.value], keep = xl;
+      for(const lg of langs){ xl = lg; await saveFile(exName(ex, langName(lg)), (ex.bom ? '﻿' : '') + ex.text()); }
+      xl = keep;
+    };
+    box.append(l, sel, go); sh.appendChild(box);
+  }
+  const c = document.createElement('button'); c.className = 'sb'; c.textContent = '閉じる'; c.onclick = closeExport; sh.appendChild(c);
+  sh.classList.remove('hidden'); $('#xs-back').classList.remove('hidden');
+}
+/* ---------- バックアップ・復元（設定・単語帳・しおり・本棚の情報） ---------- */
+async function makeBackup(){
+  const ls = {};
+  for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(k && k.startsWith('epub-')) ls[k] = localStorage.getItem(k); }
+  const meta = [...(await kvAll('meta')).entries()];
+  return JSON.stringify({app:'epub-lang-reader', v:1, time:Date.now(), ls, meta});
+}
+function mergeVocab(cur, inc){
+  const key = e => (e.lang || '') + '|' + ((e.lemma || e.word || '') + '').toLowerCase();
+  const m = new Map(cur.map(e => [key(e), e]));
+  for(const e of inc){ const k = key(e), o = m.get(k); if(!o) m.set(k, e); else if((e.last || 0) > (o.last || 0)) m.set(k, Object.assign({}, o, e, {count:Math.max(o.count || 1, e.count || 1), first:Math.min(o.first || e.first, e.first || o.first)})); }
+  return [...m.values()];
+}
+async function restoreBackup(file){
+  let d; try{ d = JSON.parse(await file.text()); }catch(e){ toast('バックアップファイルを読み込めませんでした'); return; }
+  if(!d || d.app !== 'epub-lang-reader' || !d.ls){ toast('このアプリのバックアップではありません'); return; }
+  for(const [k, v] of Object.entries(d.ls)){
+    if(k === 'epub-vocab'){
+      try{ const inc = JSON.parse(v), cur = JSON.parse(localStorage.getItem('epub-vocab') || '[]'); localStorage.setItem(k, JSON.stringify(mergeVocab(Array.isArray(cur) ? cur : [], Array.isArray(inc) ? inc : []))); }catch(e){}
+    }else{ try{ localStorage.setItem(k, v); }catch(e){} }
+  }
+  let n = 0;
+  for(const [id, m] of (d.meta || [])){ if(!libMeta.has(id)){ await kvSet('meta', id, m); n++; } }
+  toast('復元しました。読み込み直します…'); setTimeout(() => location.reload(), 900);
+}
+function openBackup(){
+  const sh = $('#xsheet'); sh.innerHTML = '';
+  const h = document.createElement('div'); h.className = 'meta'; h.style.fontSize = '13px'; h.textContent = 'バックアップ・復元'; sh.appendChild(h);
+  const note = document.createElement('div'); note.className = 'hint'; note.style.padding = '6px 0 10px';
+  note.textContent = '設定・単語帳・しおり・ハイライト・読書位置・本棚の情報（表紙、進捗、コレクション）を1つのファイルに保存します。本のファイルそのものは含まれません。復元後は、本棚の本を開くか「＋」でEPUBを追加し直してください（しおりや位置は引き継がれます）。このアプリのデータは、お使いのブラウザの中にだけ保存されています。環境によっては消えることがあるため、ときどき保存しておくと安心です。';
+  sh.appendChild(note);
+  const row = (name, sub, label, fn, pri) => {
+    const r = document.createElement('div'); r.className = 'xrow';
+    const l = document.createElement('div'); l.className = 'l'; l.append(name); const sm = document.createElement('small'); sm.textContent = sub; l.appendChild(sm);
+    const b = document.createElement('button'); if(pri) b.className = 'pri'; b.textContent = label; b.onclick = fn; r.append(l, b); sh.appendChild(r);
+  };
+  row('バックアップを書き出す', 'JSONファイルとして保存', '保存', async () => {
+    const data = await makeBackup(), dl = await getDownloads();
+    try{ await dl.save({filename:`語学リーダー_バックアップ_${stamp()}.json`, data}); toast('保存しました'); }catch(e){ toast(e && e.code === 'declined' ? 'キャンセルしました' : '保存できませんでした'); }
+  }, true);
+  row('バックアップから復元', '保存したJSONファイルを選ぶ（単語帳は統合されます）', '選ぶ', () => $('#bak-file').click());
+  const c = document.createElement('button'); c.className = 'sb'; c.textContent = '閉じる'; c.onclick = closeExport; sh.appendChild(c);
+  sh.classList.remove('hidden'); $('#xs-back').classList.remove('hidden');
+}
+$('#h-bak').onclick = openBackup;
+$('#bak-file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if(f) restoreBackup(f); };
+$('#v-export').onclick = () => { const f = $('#v-lang'); xl = (!f.classList.contains('hidden') && f.value) || ''; openExport(); };
+$('#xs-back').onclick = closeExport;
+let clearArm = 0;
+$('#v-clear').onclick = () => {
+  const b = $('#v-clear');
+  if(!clearArm){ clearArm = setTimeout(() => { clearArm = 0; b.textContent = '全削除'; }, 3000); b.textContent = 'もう一度押すと全削除'; return; }
+  clearTimeout(clearArm); clearArm = 0; b.textContent = '全削除'; vocab = []; saveVocab(); renderVocab();
+};
+$('#v-q').addEventListener('input', renderVocab);
+$('#v-lang').addEventListener('change', renderVocab);
+$('#v-back').onclick = () => $('#vocab').classList.add('hidden');
+$('#h-voc').onclick = showVocab;
+$('#b-voc').onclick = showVocab;
+$('#d-x').onclick = hideDict;
+function say(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text), l = (book.lang || 'en').slice(0, 2).toLowerCase();
+    u.lang = TTSLANG[l] || book.lang; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){ toast('この環境では読み上げできません'); }
+}
+$('#d-say').onclick = () => lastW && say((lastW.lemmaSay) || lastW.word);
+$('#d-says').onclick = () => lastW && say(lastW.sentence || lastW.word);
+$('#status').onclick = () => toggleBars();
+
+/* ---------- UI ---------- */
+function toggleBars(force){
+  const hide = force != null ? !force : !$('#top').classList.contains('hide');
+  $('#top').classList.toggle('hide', hide); $('#bottom').classList.toggle('hide', hide);
+}
+function closePanels(){ ['#backdrop','#tocp','#setp','#markp','#srchp'].forEach(s => $(s).classList.add('hidden')); }
+function openPanel(id){ closePanels(); $('#backdrop').classList.remove('hidden'); $(id).classList.remove('hidden'); }
+function buildTOC(){
+  const box = $('#toclist'); box.innerHTML = '';
+  book.toc.forEach((t,k) => {
+    const b = document.createElement('button');
+    b.textContent = t.label || `(${k+1})`; b.style.paddingLeft = (16 + t.level*16) + 'px'; b.dataset.k = k;
+    b.onclick = () => { closePanels(); toggleBars(false); showChapter(t.idx, {frag:t.frag}); };
+    box.appendChild(b);
+  });
+}
+const TAPHELP = {
+  swipe:'ページ送りはスワイプだけ（横書きは左へ、縦書きは右へ）。文字を長押しで単語の意味（タップでは出ません）。長押ししてそのまま範囲を広げると、選び終えたところで複数語の意味・訳を表示。タップでメニューの表示／非表示。パソコンでは矢印キー・ホイールでもめくれます。',
+  zone:'左右の端をタップでページ送り。中央の文字をタップで単語の意味。端にある単語は、長押しで意味を表示できます（ページはめくれません）。長押し後に範囲を広げると、選び終えた時点で複数語の意味・訳を表示。中央の余白タップでメニュー。スワイプでもめくれます。',
+  lookup:'文字の上はどこでも単語の意味。余白の左右でページ送り、中央でメニュー。スワイプでもめくれます。',
+  page:'左右のタップでページ送り、中央でメニュー。単語は長押しで選んで「調べる」を押します。'
+};
+function showZoneHint(){
+  if(S.tap !== 'zone' && S.tap !== 'swipe') return;
+  const z = $('#zonehint'), z1 = z.querySelector('.z1'), z3 = z.querySelector('.z3'), z2 = z.querySelector('.z2');
+  if(S.tap === 'swipe'){
+    z1.style.flexBasis = z3.style.flexBasis = '0'; z1.textContent = z3.textContent = '';
+    z2.textContent = (vert ? '→ 右へスワイプで次のページ' : '← 左へスワイプで次のページ') + '\n\n単語を長押し＝意味\nタップ＝メニュー';
+    z.classList.add('on'); clearTimeout(showZoneHint.t); showZoneHint.t = setTimeout(() => z.classList.remove('on'), 2800); return;
+  }
+  const e = (+S.edge || 20) + '%'; z1.style.flexBasis = e; z3.style.flexBasis = e;
+  z1.textContent = vert ? '次へ\n長押し\n=単語' : '前へ\n長押し\n=単語'; z3.textContent = vert ? '前へ\n長押し\n=単語' : '次へ\n長押し\n=単語';
+  z2.textContent = '単語をタップ\n→ 意味を表示'; z.classList.add('on');
+  clearTimeout(showZoneHint.t); showZoneHint.t = setTimeout(() => z.classList.remove('on'), 2600);
+}
+function updateDim(){ $('#dim').style.opacity = String(Math.max(0, (1 - S.bright) * 0.75)); }
+const LANGOPTS = ['de','en','fr','es','it','pt','nl','la','ru','el','pl','sv','tr','zh','ko','ja','ar','he'];
+function syncLangSel(){
+  const sel = $('#set-lang'); if(!sel || !book) return;
+  const ov = lsGet('epub-lang:' + book.id, '');
+  sel.innerHTML = '';
+  const a = document.createElement('option'); a.value = ''; a.textContent = `自動（${langName(book.autoLang)}）`; sel.appendChild(a);
+  for(const c of LANGOPTS){ const o = document.createElement('option'); o.value = c; o.textContent = langName(c); sel.appendChild(o); }
+  sel.value = (typeof ov === 'string' && ov) ? ov : '';
+}
+$('#set-lang').onchange = async e => {
+  if(!book) return;
+  const v = e.target.value;
+  try{ if(v) lsSet('epub-lang:' + book.id, v); else localStorage.removeItem('epub-lang:' + book.id); }catch(_){}
+  book.lang = v || book.autoLang;
+  for(const k of Object.keys(segs)) delete segs[k];
+  memo.clear(); hideDict();
+  if(/^en/i.test(book.lang)) loadEJ(); if(/^de/i.test(book.lang)) loadDeNouns();
+  const lm = libMeta.get(book.id); if(lm){ lm.lang = book.lang; touchMeta(book.id); }
+  const sv = lsGet('epub-pos:' + book.id);
+  await showChapter(cur, sv.off != null ? {off:sv.off} : {frac:sv.f || 0});
+  toast('この本の言語：' + langName(book.lang));
+};
+function syncSettingsUI(){
+  syncLangSel();
+  document.body.dataset.theme = S.theme;
+  $('#sz-v').textContent = S.size + '%';
+  $('#set-lh').value = S.lh; $('#set-bright').value = S.bright;
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(S[seg.dataset.key])));
+  });
+  updateDim(); $('#tap-help').textContent = TAPHELP[S.tap] || ''; $('#edge-row').classList.toggle('hidden', S.tap !== 'zone');
+}
+function relayout(){
+  const d = book && fdoc(); if(!d || !d.getElementById('u') || !d.body) return;
+  const off = currentOff(d);
+  applyCSS(d);
+  requestAnimationFrame(() => { if(off != null) setOff(off); updateProgress(); });
+}
+function applySettings(){
+  lsSet('epub-reader-settings', S); syncSettingsUI(); relayout();
+}
+let rzT = 0;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if(book){ hideSelbar(); relayout(); } }, 220); });
+
+function onKey(e){
+  if(!book || $('#reader').classList.contains('hidden')) return;
+  if(e.target && e.target.id === 'q') return;
+  const k = e.key;
+  if(k === 'ArrowLeft'){ e.preventDefault(); turn(vert ? 1 : -1); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); turn(vert ? -1 : 1); }
+  else if(k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)){ e.preventDefault(); turn(1); }
+  else if(k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)){ e.preventDefault(); turn(-1); }
+  else if(k === 'Escape'){ if(!$('#xsheet').classList.contains('hidden')) closeExport(); else if(sheetId) closeSheet(); else if(!$('#vocab').classList.contains('hidden')) $('#vocab').classList.add('hidden'); else if(dictOpen) hideDict(); else closePanels(); }
+}
+document.addEventListener('keydown', onKey);
+
+$('#b-home').onclick = () => closeBook();
+$('#st-home').onclick = e => { e.stopPropagation(); closeBook(); };
+$('#b-toc').onclick = () => {
+  openPanel('#tocp'); const k = tocIndex();
+  document.querySelectorAll('#toclist button').forEach(b => b.classList.toggle('cur', +b.dataset.k === k));
+  const c = document.querySelector('#toclist button.cur'); if(c) c.scrollIntoView({block:'center'});
+};
+$('#b-set').onclick = () => openPanel('#setp');
+$('#backdrop').onclick = closePanels;
+$('#b-prev').onclick = () => showChapter(cur-1);
+$('#b-next').onclick = () => showChapter(cur+1);
+$('#slider').addEventListener('input', e => { $('#pct').textContent = Math.round(e.target.value/10) + '%'; });
+$('#slider').addEventListener('change', e => {
+  const v = e.target.value / 1000 * book.spine.length;
+  const i = Math.min(book.spine.length-1, Math.floor(v));
+  showChapter(i, {frac: v - i});
+});
+$('#sz-minus').onclick = () => { S.size = Math.max(60, S.size - 10); applySettings(); };
+$('#sz-plus').onclick = () => { S.size = Math.min(300, S.size + 10); applySettings(); };
+$('#set-lh').addEventListener('input', e => { S.lh = +e.target.value; applySettings(); });
+$('#set-bright').addEventListener('input', e => { S.bright = +e.target.value; lsSet('epub-reader-settings', S); updateDim(); });
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return; S[seg.dataset.key] = b.dataset.v; applySettings();
+  if(seg.dataset.key === 'tap' && (S.tap === 'zone' || S.tap === 'swipe')){ closePanels(); showZoneHint(); }
+}));
+
+/* ---------- 保存層（IndexedDB。使えない環境ではこの起動中だけメモリに保持） ---------- */
+let dbp = null, storageOK = true;
+const mem = {b:new Map(), books:new Map(), meta:new Map()};
+function db(){
+  return dbp || (dbp = new Promise(res => {
+    try{
+      const r = indexedDB.open('epub-reader', 2);
+      r.onupgradeneeded = () => { const d = r.result; for(const s of ['b','books','meta']) if(!d.objectStoreNames.contains(s)) d.createObjectStore(s); };
+      r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null);
+    }catch(e){ res(null); }
+  }).then(d => { if(!d) storageOK = false; return d; }));
+}
+function tx(store, mode, fn){
+  return db().then(d => !d ? Promise.reject(0) : new Promise((res, rej) => {
+    const t = d.transaction(store, mode), req = fn(t.objectStore(store));
+    t.oncomplete = () => res(req ? req.result : undefined); t.onerror = t.onabort = () => rej(t.error || 0);
+  }));
+}
+async function kvSet(store, k, v){ try{ await tx(store, 'readwrite', s => s.put(v, k)); mem[store].delete(k); return true; }catch(e){ mem[store].set(k, v); return false; } }
+async function kvGet(store, k){ if(mem[store].has(k)) return mem[store].get(k); try{ const v = await tx(store, 'readonly', s => s.get(k)); return v == null ? null : v; }catch(e){ return null; } }
+async function kvDel(store, k){ mem[store].delete(k); try{ await tx(store, 'readwrite', s => s.delete(k)); }catch(e){} }
+async function kvAll(store){
+  const out = new Map();
+  try{
+    const d = await db();
+    if(d) await new Promise((res, rej) => {
+      const t = d.transaction(store, 'readonly'), r = t.objectStore(store).openCursor();
+      r.onsuccess = () => { const c = r.result; if(c){ out.set(c.key, c.value); c.continue(); } };
+      t.oncomplete = res; t.onerror = () => rej(t.error);
+    });
+  }catch(e){}
+  for(const [k, v] of mem[store]) out.set(k, v);
+  return out;
+}
+const idbSet = (k, v) => kvSet('b', k, v);
+const idbGet = k => kvGet('b', k);
+
+/* ---------- 本棚（ライブラリ） ---------- */
+const libMeta = new Map();
+let cols = lsGet('epub-cols', []); if(!Array.isArray(cols)) cols = [];
+const lib = Object.assign({view:'grid', sort:'recent', dir:'desc', filter:'all'}, lsGet('epub-lib-ui')); lib.q = '';
+let colMode = null, sheetId = null;
+const saveLibUI = () => lsSet('epub-lib-ui', {view:lib.view, sort:lib.sort, dir:lib.dir, filter:lib.filter});
+const saveCols = () => lsSet('epub-cols', cols);
+
+const dirty = new Set(); let flushT = 0;
+function touchMeta(id){ dirty.add(id); clearTimeout(flushT); flushT = setTimeout(flushMeta, 1500); }
+async function flushMeta(){ clearTimeout(flushT); for(const id of [...dirty]){ dirty.delete(id); const m = libMeta.get(id); if(m) await kvSet('meta', id, m); } }
+addEventListener('pagehide', flushMeta);
+document.addEventListener('visibilitychange', () => { if(document.hidden) flushMeta(); });
+setInterval(() => {
+  if(book && !$('#reader').classList.contains('hidden') && !document.hidden){
+    const m = libMeta.get(book.id); if(m){ m.readSec = (m.readSec || 0) + 10; touchMeta(book.id); }
+  }
+}, 10000);
+
+// 保存データを ArrayBuffer として読み出す（Safariで Blob が読めなくなる問題を避けるため、保存は常に ArrayBuffer）
+async function readStored(id){
+  const v = await kvGet('books', id); if(!v) return null;
+  try{
+    if(v instanceof ArrayBuffer) return v;
+    if(v.arrayBuffer) return await v.arrayBuffer();
+  }catch(e){}
+  return null;
+}
+async function makeThumb(zip, path){
+  if(!path) return '';
+  const data = await zip.read(path); if(!data) return '';
+  const ext = (path.split('.').pop() || '').toLowerCase();
+  const url = URL.createObjectURL(new Blob([data], {type: MIME[ext] || 'image/jpeg'}));
+  try{
+    const img = new Image(); img.src = url; await img.decode();
+    const w = img.naturalWidth, h = img.naturalHeight; if(!w || !h) return '';
+    const W = 240, H = Math.min(480, Math.round(W * h / w));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    cv.getContext('2d').drawImage(img, 0, 0, W, H);
+    return cv.toDataURL('image/jpeg', 0.82);
+  }catch(e){ return ''; }
+  finally{ URL.revokeObjectURL(url); }
+}
+
+let pdfConvP = null;
+function loadPdfConv(){
+  if(window.pdfToEpub) return Promise.resolve();
+  return pdfConvP || (pdfConvP = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = 'pdf2epub.js'; s.onload = res; s.onerror = () => { pdfConvP = null; rej(new Error('load')); };
+    document.head.appendChild(s);
+  }));
+}
+async function addFiles(files, openAfter, quiet){
+  const isPdf = f => /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf';
+  files = [...files].filter(f => /\.epub$/i.test(f.name || '') || f.type === 'application/epub+zip' || isPdf(f));
+  if(!files.length){ if(!quiet) toast('EPUBまたはPDFファイルを選んでください'); return; }
+  try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+  const ld = $('#loading'); ld.classList.remove('hidden');
+  let pdfConv = 0, noText = 0, added = 0, dup = 0, fail = 0, repaired = 0, lastId = null, memOnly = false;
+  for(let i = 0; i < files.length; i++){
+    let f = files[i];
+    ld.textContent = files.length > 1 ? `追加中… (${i+1}/${files.length})` : '追加中…';
+    try{
+      if(isPdf(f)){
+        try{
+          await loadPdfConv();
+          f = await window.pdfToEpub(f, t => { ld.textContent = (files.length > 1 ? `(${i+1}/${files.length}) ` : '') + t; });
+          pdfConv++;
+        }catch(e){
+          fail++; if(e && e.message === 'NOTEXT') noText++; else if(!quiet) console.error(e);
+          continue;
+        }
+      }
+      const buf = await f.arrayBuffer();
+      const b = await parseBook(f, buf);
+      lastId = b.id;
+      if(libMeta.has(b.id)){
+        if(!(await readStored(b.id))){ await kvSet('books', b.id, buf.slice(0)); repaired++; } else dup++;
+        continue;
+      }
+      const cover = await makeThumb(b.zip, b.coverPath).catch(() => '');
+      const m = {id:b.id, name:f.name || 'book.epub', size:f.size, title:b.title, author:b.author, lang:b.lang, cover,
+        added:Date.now(), opened:0, progress:0, status:'unread', want:false, cols:[], readSec:0};
+      const ok = await kvSet('books', b.id, buf.slice(0));
+      await kvSet('meta', b.id, m);
+      if(!ok) memOnly = true;
+      libMeta.set(b.id, m); added++;
+    }catch(e){ fail++; }
+  }
+  ld.classList.add('hidden'); ld.textContent = '読み込み中…';
+  renderShelf();
+  if(!quiet){
+    const parts = [];
+    if(added) parts.push(`${added}冊を本棚に追加しました`);
+    if(dup) parts.push(`${dup}冊は追加済みです`);
+    if(repaired) parts.push(`${repaired}冊の保存データを修復しました`);
+    if(pdfConv) parts.push(`PDF ${pdfConv}冊をEPUBに変換しました`);
+    if(noText) parts.push(`${noText}冊は文字を取り出せませんでした（画像だけのPDFは未対応）`);
+    if(fail - noText > 0) parts.push(`${fail - noText}冊は読み込めませんでした`);
+    if(memOnly) parts.push('容量や設定の都合で、今回の起動中だけ保持されます');
+    toast(parts.join('／'));
+  }
+  if(openAfter && files.length === 1 && lastId) openFromLibrary(lastId);
+}
+
+async function openFromLibrary(id){
+  const m = libMeta.get(id); if(!m) return;
+  closeSheet();
+  const ld = $('#loading'); ld.classList.remove('hidden');
+  const buf = await readStored(id);
+  if(!buf){ ld.classList.add('hidden'); toast('保存されたファイルを読み込めません。同じEPUBをもう一度「＋」で追加すると修復されます（しおり等は残ります）'); return; }
+  await openFile(new File([buf], m.name || 'book.epub', {type:'application/epub+zip'}));
+}
+
+const hash = s => { let h = 0; for(const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h; };
+const pctOf = m => Math.round((m.progress || 0) * 100);
+function fmtDur(sec){
+  sec = sec || 0; if(sec < 60) return '1分未満';
+  const h = Math.floor(sec / 3600), mi = Math.floor(sec % 3600 / 60);
+  return h ? `${h}時間${mi}分` : `${mi}分`;
+}
+const fmtD = t => t ? new Date(t).toLocaleDateString('ja-JP') : '—';
+function coverEl(m, cls){
+  const c = document.createElement('div'); c.className = 'cv' + (cls ? ' ' + cls : '');
+  if(m.cover){ const i = document.createElement('img'); i.src = m.cover; i.alt = ''; i.draggable = false; c.appendChild(i); }
+  else{
+    c.classList.add('ph'); const h = hash(m.title) % 360;
+    c.style.background = `linear-gradient(135deg,hsl(${h} 45% 42%),hsl(${(h+40)%360} 50% 30%))`;
+    const t = document.createElement('span'); t.textContent = m.title.slice(0, 28); c.appendChild(t);
+  }
+  return c;
+}
+const badgeText = m => m.status === 'finished' ? '✓ 読了' : !m.opened ? 'NEW' : pctOf(m) + '%';
+function bindOpen(el, id){
+  let timer = 0, long = false, sx = 0, sy = 0;
+  el.addEventListener('pointerdown', e => { long = false; sx = e.clientX; sy = e.clientY; clearTimeout(timer); timer = setTimeout(() => { long = true; openSheet(id); }, 550); });
+  el.addEventListener('pointermove', e => { if(Math.hypot(e.clientX - sx, e.clientY - sy) > 12) clearTimeout(timer); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => el.addEventListener(ev, () => clearTimeout(timer)));
+  el.addEventListener('click', () => { if(long){ long = false; return; } openFromLibrary(id); });
+  el.addEventListener('contextmenu', e => { e.preventDefault(); openSheet(id); });
+}
+function moreBtn(id){
+  const b = document.createElement('button'); b.className = 'more'; b.textContent = '⋯'; b.setAttribute('aria-label', 'メニュー');
+  b.addEventListener('pointerdown', e => e.stopPropagation());
+  b.onclick = e => { e.stopPropagation(); openSheet(id); }; return b;
+}
+function cardEl(m){
+  const el = document.createElement('div'); el.className = 'card';
+  const cv = coverEl(m), bd = document.createElement('span');
+  bd.className = 'bdg' + (m.status === 'finished' ? ' fin' : ''); bd.textContent = badgeText(m);
+  cv.append(bd, moreBtn(m.id));
+  const t = document.createElement('div'); t.className = 't'; t.textContent = m.title;
+  const a = document.createElement('div'); a.className = 'a'; a.textContent = m.author || '';
+  el.append(cv, t, a); bindOpen(el, m.id); return el;
+}
+function rowEl(m){
+  const el = document.createElement('div'); el.className = 'row';
+  const info = document.createElement('div'); info.className = 'info';
+  const t = document.createElement('div'); t.className = 't'; t.textContent = m.title;
+  const a = document.createElement('div'); a.className = 'a'; a.textContent = m.author || '';
+  const s = document.createElement('div'); s.className = 's';
+  s.textContent = [badgeText(m), m.want ? '読みたい' : '', (m.cols||[]).join('・'), m.readSec ? fmtDur(m.readSec) : ''].filter(Boolean).join(' ・ ');
+  const pb = document.createElement('div'); pb.className = 'pbar'; const i = document.createElement('i'); i.style.width = pctOf(m) + '%'; pb.appendChild(i);
+  info.append(t, a, s, pb);
+  el.append(coverEl(m), info, moreBtn(m.id)); bindOpen(el, m.id); return el;
+}
+function contEl(m){
+  const el = document.createElement('div'); el.className = 'cont';
+  const info = document.createElement('div'); info.className = 'info';
+  const k = document.createElement('small'); k.textContent = '続きから読む';
+  const t = document.createElement('div'); t.className = 't'; t.textContent = m.title;
+  const a = document.createElement('div'); a.className = 'a'; a.textContent = [m.author, pctOf(m) + '%', m.readSec ? '読書時間 ' + fmtDur(m.readSec) : ''].filter(Boolean).join(' ・ ');
+  const pb = document.createElement('div'); pb.className = 'pbar'; const i = document.createElement('i'); i.style.width = pctOf(m) + '%'; pb.appendChild(i);
+  info.append(k, t, a, pb); el.append(coverEl(m), info); bindOpen(el, m.id); return el;
+}
+
+function listBooks(){
+  let a = [...libMeta.values()]; const q = lib.q.trim().toLowerCase(), f = lib.filter;
+  if(q) a = a.filter(m => (m.title + ' ' + (m.author || '')).toLowerCase().includes(q));
+  a = a.filter(m => f === 'all' ? true : f === 'reading' ? m.status === 'reading' : f === 'unread' ? m.status === 'unread'
+    : f === 'finished' ? m.status === 'finished' : f === 'want' ? !!m.want : f.startsWith('col:') ? (m.cols || []).includes(f.slice(4)) : true);
+  const txt = lib.sort === 'title' || lib.sort === 'author';
+  const val = {recent:m => m.opened || m.added, added:m => m.added, progress:m => m.progress || 0, title:m => m.title, author:m => m.author || '￿'}[lib.sort];
+  a.sort((x, y) => txt ? String(val(x)).localeCompare(String(val(y)), 'ja') : val(x) - val(y));
+  if(lib.dir === 'desc') a.reverse();
+  return a;
+}
+function renderChips(){
+  const box = $('#l-chips'); box.innerHTML = '';
+  const all = [...libMeta.values()];
+  const defs = [['all','すべて',all.length],['reading','読書中',all.filter(m=>m.status==='reading').length],['unread','未読',all.filter(m=>m.status==='unread').length],
+    ['finished','読了',all.filter(m=>m.status==='finished').length],['want','読みたい',all.filter(m=>m.want).length],
+    ...cols.map(c => ['col:' + c, c, all.filter(m => (m.cols||[]).includes(c)).length])];
+  for(const [k, label, n] of defs){
+    const b = document.createElement('button'); b.className = 'chip' + (lib.filter === k ? ' on' : ''); b.append(label);
+    const s = document.createElement('small'); s.textContent = n; b.appendChild(s);
+    b.onclick = () => { lib.filter = k; colMode = null; saveLibUI(); renderShelf(); };
+    box.appendChild(b);
+  }
+  const add = document.createElement('button'); add.className = 'chip'; add.textContent = '＋ コレクション';
+  add.onclick = () => { colMode = 'new'; renderShelf(); const i = $('#l-colbar input'); if(i) i.focus(); };
+  box.appendChild(add);
+}
+function renderColBar(){
+  const bar = $('#l-colbar'); bar.innerHTML = '';
+  const isCol = lib.filter.startsWith('col:');
+  if(colMode !== 'new' && !isCol){ bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  const inp = document.createElement('input'); inp.maxLength = 40;
+  const ok = document.createElement('button');
+  if(colMode === 'new'){
+    inp.placeholder = '新しいコレクション名'; ok.textContent = '作成';
+    const go = () => { const n = inp.value.trim(); if(!n) return; if(cols.includes(n)){ toast('同じ名前があります'); return; } cols.push(n); saveCols(); lib.filter = 'col:' + n; colMode = null; saveLibUI(); renderShelf(); };
+    ok.onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+    const cancel = document.createElement('button'); cancel.textContent = 'やめる'; cancel.onclick = () => { colMode = null; renderShelf(); };
+    bar.append(inp, ok, cancel);
+  }else{
+    const old = lib.filter.slice(4); inp.value = old; ok.textContent = '名前を変更';
+    const go = () => {
+      const n = inp.value.trim(); if(!n || n === old) return; if(cols.includes(n)){ toast('同じ名前があります'); return; }
+      cols = cols.map(c => c === old ? n : c); saveCols();
+      for(const m of libMeta.values()) if((m.cols||[]).includes(old)){ m.cols = m.cols.map(c => c === old ? n : c); touchMeta(m.id); }
+      lib.filter = 'col:' + n; saveLibUI(); renderShelf(); toast('名前を変更しました');
+    };
+    ok.onclick = go; inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+    const del = document.createElement('button'); del.className = 'danger'; del.textContent = '削除';
+    let armed = 0;
+    del.onclick = () => {
+      if(!armed){ armed = 1; del.textContent = 'もう一度で削除'; setTimeout(() => { armed = 0; del.textContent = '削除'; }, 3000); return; }
+      cols = cols.filter(c => c !== old); saveCols();
+      for(const m of libMeta.values()) if((m.cols||[]).includes(old)){ m.cols = m.cols.filter(c => c !== old); touchMeta(m.id); }
+      lib.filter = 'all'; saveLibUI(); renderShelf(); toast('コレクションを削除しました（本は残ります）');
+    };
+    bar.append(inp, ok, del);
+  }
+}
+function renderShelf(){
+  const body = $('#l-body'); body.innerHTML = '';
+  renderChips(); renderColBar();
+  $('#l-view').innerHTML = lib.view === 'grid' ? ICON.list : ICON.grid;
+  $('#l-sort').value = lib.sort; $('#l-dir').innerHTML = lib.dir === 'desc' ? ICON.down : ICON.up;
+  if(!libMeta.size){
+    const e = document.createElement('div'); e.className = 'libempty';
+    e.innerHTML = '<div class="bigico">' + ICON.vocab + '</div>'; const p = document.createElement('div');
+    p.textContent = 'まだ本がありません。EPUBまたはPDFを追加すると本棚に保存され、次回から選ぶだけで開けます（PDFは自動でEPUBに変換。複数選択・ドロップも可）。';
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'EPUB / PDFを追加'; b.onclick = () => $('#file').click();
+    e.append(p, b); body.appendChild(e);
+  }else{
+    const list = listBooks();
+    if(lib.filter === 'all' && !lib.q && lib.sort === 'recent'){
+      const c = [...libMeta.values()].filter(m => m.status === 'reading' && m.opened).sort((a, b) => b.opened - a.opened)[0];
+      if(c) body.appendChild(contEl(c));
+    }
+    if(!list.length){ const e = document.createElement('div'); e.className = 'libempty'; e.textContent = '該当する本がありません'; body.appendChild(e); }
+    const wrap = document.createElement('div'); wrap.className = lib.view === 'grid' ? 'grid' : 'rows';
+    list.forEach(m => wrap.appendChild(lib.view === 'grid' ? cardEl(m) : rowEl(m)));
+    body.appendChild(wrap);
+  }
+  renderFoot();
+}
+async function renderFoot(){
+  const f = $('#l-foot'); const n = libMeta.size; let s = `${n}冊`;
+  try{ const e = await navigator.storage.estimate(); if(e && e.usage != null) s += ` ・ 使用中 ${(e.usage/1048576).toFixed(1)}MB${e.quota ? ' / 上限の目安 ' + Math.round(e.quota/1048576) + 'MB' : ''}`; }catch(e){}
+  if(!storageOK) s += '\nこの環境ではブラウザへの保存が使えないため、本棚はこの起動中だけ保持されます';
+  f.style.whiteSpace = 'pre-line'; f.textContent = s;
+}
+
+/* 本のメニュー（Apple Books／Kindleの「…」メニュー相当） */
+function closeSheet(){ sheetId = null; $('#bsheet').classList.add('hidden'); $('#bs-back').classList.add('hidden'); }
+function openSheet(id){ sheetId = id; renderSheet(); $('#bsheet').classList.remove('hidden'); $('#bs-back').classList.remove('hidden'); }
+function renderSheet(){
+  const m = libMeta.get(sheetId), sh = $('#bsheet'); if(!m){ closeSheet(); return; }
+  sh.innerHTML = '';
+  const hd = document.createElement('div'); hd.className = 'hd';
+  const hi = document.createElement('div'); const t = document.createElement('div'); t.className = 't'; t.textContent = m.title;
+  const a = document.createElement('div'); a.className = 'a'; a.textContent = m.author || '著者不明'; hi.append(t, a);
+  hd.append(coverEl(m), hi); sh.appendChild(hd);
+  const meta = document.createElement('div'); meta.className = 'meta'; meta.style.whiteSpace = 'pre-line';
+  meta.textContent = `${langName(m.lang)} ・ ${(m.size/1048576).toFixed(1)}MB ・ 進捗 ${pctOf(m)}%（${m.status === 'finished' ? '読了' : m.status === 'reading' ? '読書中' : '未読'}）\n追加 ${fmtD(m.added)} ・ 最後に読んだ日 ${fmtD(m.opened)}${m.finished ? ' ・ 読了日 ' + fmtD(m.finished) : ''} ・ 読書時間 ${fmtDur(m.readSec)}`;
+  sh.appendChild(meta);
+  const btn = (text, fn, cls) => { const b = document.createElement('button'); b.className = 'sb' + (cls ? ' ' + cls : ''); b.textContent = text; b.onclick = fn; sh.appendChild(b); return b; };
+  btn('開く', () => openFromLibrary(m.id), 'pri');
+  btn(m.status === 'finished' ? '読書中に戻す' : '読了にする', () => {
+    if(m.status === 'finished'){ m.status = m.progress > 0.003 ? 'reading' : 'unread'; m.finished = 0; } else { m.status = 'finished'; m.finished = Date.now(); }
+    touchMeta(m.id); renderShelf(); renderSheet();
+  });
+  btn(m.want ? '「読みたい」から外す' : '「読みたい」に追加', () => { m.want = !m.want; touchMeta(m.id); renderShelf(); renderSheet(); });
+  const cr = document.createElement('div'); cr.className = 'sbrow';
+  const cl = document.createElement('label'); cl.textContent = 'コレクション（複数に入れられます）'; cr.appendChild(cl);
+  for(const c of cols){
+    const b = document.createElement('button'); b.textContent = c; b.className = (m.cols||[]).includes(c) ? 'on' : '';
+    b.onclick = () => { m.cols = m.cols || []; m.cols = m.cols.includes(c) ? m.cols.filter(x => x !== c) : [...m.cols, c]; touchMeta(m.id); renderShelf(); renderSheet(); };
+    cr.appendChild(b);
+  }
+  const ni = document.createElement('input'); ni.placeholder = '新しいコレクション名'; ni.maxLength = 40;
+  const nb = document.createElement('button'); nb.textContent = '作成して追加';
+  const mk = () => { const n = ni.value.trim(); if(!n) return; if(!cols.includes(n)){ cols.push(n); saveCols(); } m.cols = [...new Set([...(m.cols||[]), n])]; touchMeta(m.id); renderShelf(); renderSheet(); };
+  nb.onclick = mk; ni.onkeydown = e => { if(e.key === 'Enter') mk(); };
+  cr.append(ni, nb); sh.appendChild(cr);
+  const rr = document.createElement('div'); rr.className = 'sbrow';
+  const rl = document.createElement('label'); rl.textContent = 'タイトルを変更'; rr.appendChild(rl);
+  const ti = document.createElement('input'); ti.value = m.title; ti.maxLength = 200;
+  const tb = document.createElement('button'); tb.textContent = '保存';
+  tb.onclick = () => { const n = ti.value.trim(); if(!n) return; m.title = n; touchMeta(m.id); renderShelf(); renderSheet(); toast('タイトルを変更しました'); };
+  rr.append(ti, tb); sh.appendChild(rr);
+  btn('⬇︎ EPUBファイルを書き出す', () => exportBook(m.id));
+  let armed = 0;
+  const del = btn('本棚から削除', () => {
+    if(!armed){ armed = 1; del.textContent = 'もう一度押すと削除（しおり・ハイライトは残ります）'; setTimeout(() => { armed = 0; del.textContent = '本棚から削除'; }, 3500); return; }
+    kvDel('books', m.id); kvDel('meta', m.id); libMeta.delete(m.id); dirty.delete(m.id);
+    closeSheet(); renderShelf(); toast('本棚から削除しました');
+  }, 'danger');
+  btn('閉じる', closeSheet);
+}
+async function exportBook(id){
+  const m = libMeta.get(id), buf = await readStored(id);
+  if(!m || !buf){ toast('保存されたファイルを読み込めません。EPUBを追加し直してください'); return; }
+  const blob = new Blob([buf], {type:'application/epub+zip'});
+  try{
+    const dl = await getDownloads(); if(!dl) throw {code:'unavailable'};
+    const name = (m.name && /\.epub$/i.test(m.name)) ? m.name : (m.title || 'book') + '.epub';
+    await dl.save({filename:name, data:blob}); toast('書き出しました');
+  }catch(e){
+    const c = e && e.code;
+    toast(c === 'declined' ? 'キャンセルしました' : (c === 'unavailable' || c === 'host_unavailable') ? 'この環境ではファイルを書き出せません' : '書き出せませんでした');
+  }
+}
+$('#bs-back').onclick = closeSheet;
+$('#l-add').onclick = () => $('#file').click();
+$('#l-view').onclick = () => { lib.view = lib.view === 'grid' ? 'list' : 'grid'; saveLibUI(); renderShelf(); };
+$('#l-sort').onchange = e => { lib.sort = e.target.value; lib.dir = (lib.sort === 'title' || lib.sort === 'author') ? 'asc' : 'desc'; saveLibUI(); renderShelf(); };
+$('#l-dir').onclick = () => { lib.dir = lib.dir === 'desc' ? 'asc' : 'desc'; saveLibUI(); renderShelf(); };
+let lqT = 0; $('#l-q').addEventListener('input', e => { clearTimeout(lqT); lqT = setTimeout(() => { lib.q = e.target.value; renderShelf(); }, 150); });
+
+/* ---------- 本を開く ---------- */
+async function openFile(file){
+  $('#loading').classList.remove('hidden');
+  try{
+    closeBook(true);
+    book = await parseBook(file);
+    const ov = lsGet('epub-lang:' + book.id, '');
+    if(ov && typeof ov === 'string') book.lang = ov;
+    textCache.clear(); searchToken++;
+    bms = lsGet('epub-bm:' + book.id, []); hls = lsGet('epub-hl:' + book.id, []);
+    if(!Array.isArray(bms)) bms = []; if(!Array.isArray(hls)) hls = [];
+    const lm = libMeta.get(book.id); if(lm){ lm.opened = Date.now(); lm.lang = book.lang; touchMeta(book.id); }
+    $('#b-title').textContent = book.title;
+    document.title = book.title + ' - EPUB語学リーダー';
+    if(/^en/i.test(book.lang)) loadEJ();
+    if(/^de/i.test(book.lang)) loadDeNouns();
+    buildTOC(); syncSettingsUI();
+    $('#home').classList.add('hidden'); $('#reader').classList.remove('hidden');
+    toggleBars(false); closePanels();
+    const saved = lsGet('epub-pos:' + book.id);
+    await showChapter(Math.min(saved.i || 0, book.spine.length-1), saved.off != null ? {off:saved.off} : {frac:saved.f || 0});
+    showZoneHint();
+    toast(saved.i != null ? '前回の続きから開きました' : '下の端をタップでメニュー');
+  }catch(e){
+    book = null;
+    $('#home').classList.remove('hidden'); $('#reader').classList.add('hidden');
+    toast('開けませんでした：' + (e.message || e));
+  }finally{
+    $('#loading').classList.add('hidden');
+  }
+}
+function closeBook(silent){
+  loadToken++; hideSelbar();
+  for(const u of blobCache.values()) if(u) URL.revokeObjectURL(u);
+  blobCache.clear();
+  if(!silent){
+    book = null; frame.srcdoc = '';
+    $('#reader').classList.add('hidden'); $('#home').classList.remove('hidden');
+    document.title = 'EPUB語学リーダー'; flushMeta(); renderShelf();
+  }
+}
+
+const fileIn = $('#file');
+fileIn.onchange = () => { const fs = [...fileIn.files]; fileIn.value = ''; if(fs.length) addFiles(fs, true); };
+const drop = $('#home');
+['dragenter','dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+document.addEventListener('drop', e => { const fs = e.dataTransfer && [...e.dataTransfer.files]; if(fs && fs.length) addFiles(fs, true); });
+
+(async () => {
+  const metas = await kvAll('meta'); for(const [k, v] of metas) libMeta.set(k, v);
+  if(!libMeta.size){
+    try{ const last = await kvGet('b', 'last');
+      if(last && last.blob) await addFiles([new File([last.blob], last.name || 'book.epub')], false, true); }catch(e){}
+  }
+  if(!vocab.length){ const v = await idbGet('vocab'); if(Array.isArray(v) && v.length) vocab = v; }
+  updateVocabCount(); renderShelf();
+})();
+syncSettingsUI();
+</script>
+</body>
+</html>
