@@ -1,0 +1,181 @@
+Yankee	アメリカ人¦アメリカじん¦名詞¦Amerikaner, Amerikanerin, Ami¦m§ヤンキー¦¦名詞¦Amerikaner, jugendlicher Straf¦m
+Yellowpress	悪徳新聞¦あくとくしんぶん¦名詞¦Sensationspresse, Boulevardpre¦f§赤新聞¦あかしんぶん¦名詞¦Boulevardpresse, Sensationspre¦f§イエローペーパー¦¦名詞¦Boulevardpresse, Sensationspre¦f
+Yippie	イッピー¦¦名詞¦¦m
+Yves Saint-Laurent	サンローラン¦¦名詞¦YSL¦
+YSL	サンローラン¦¦名詞¦Yves Saint-Laurent¦
+Yard	碼¦ヤード¦名詞¦¦m§ヤール¦¦名詞¦¦m
+Yuppie	ヤッピー¦¦名詞¦¦m
+Yankeetum	ヤンキーイズム¦¦名詞¦¦n
+Yukar	ユーカラ¦¦名詞¦Ainu-Epos¦n
+Yūgenismus	ユーゲニズム¦¦名詞¦mytische Zauberei¦m
+Yukon Territory	ユーコン准州¦ユーコンじゅんしゅう¦名詞¦¦n
+Yoga	瑜伽¦ゆが¦名詞¦¦n§ヨーガ¦¦名詞¦Hatha-Yoga¦n
+York	ヨーク¦¦名詞¦Sattel, Passe, Querstange am R¦n
+Yorkshire Terrier	ヨークシャーテリア¦¦名詞¦¦m
+Yacht	ヨット¦¦名詞¦Jacht, Segelboot¦f
+Yi Jing	易経¦えききょう¦名詞¦I Ging, Buch der Wandlungen (v¦n
+Yin	殷¦いん¦名詞¦¦n§陰¦いん¦名詞¦im Inneren Verborgenes, das ne¦n
+Yen	円¦えん¦名詞¦Kreis, Kugel, Kreis¦m§円貨¦えんか¦名詞¦Yen-Währung, japanische Währun¦m§日本円¦にほんえん¦名詞¦¥, JPY¦m
+Yen-Verbilligung	円安¦えんやす¦名詞¦schwacher Yen, billiger Yen¦f
+Yen-Kurs	円為替¦えんがわせ¦名詞¦Wechselkurs auf Yen-Basis¦m
+Yen-Gebiet	円域¦えんいき¦名詞¦¦n
+Yen-Wechselkurs	円相場¦えんそうば¦名詞¦¦m§円価¦えんか¦名詞¦Yen-Preis, Wert des Yen¦m
+Yen-Preis	円価¦えんか¦名詞¦Yen-Wechselkurs, Wert des Yen¦m
+Yen-Währung	円貨¦えんか¦名詞¦Yen, japanische Währung¦f
+Yen-Zeichen	円マーク¦えんマーク¦名詞¦¦n§円記号¦えんきごう¦名詞¦¥¦n
+Yen-Basierung	円建て¦えんだて¦名詞¦¦f
+Yen-Buch	円本¦えんぽん¦名詞¦Buchreihe, in der ein Band ein¦n
+Yokozuna	横綱¦よこづな¦名詞¦Seil aus weißem Hanf, das die ¦m
+Yokobue	横笛¦よこぶえ¦名詞¦Querflöte, Drachenflöte, Ryūte¦f
+Yomena-Aster	嫁菜¦よめな¦名詞¦Kalimeris yomena¦f§野菊¦のぎく¦名詞¦wilde Chrysantheme, Aster yome¦f
+Yezo	蝦夷地¦えぞち¦名詞¦Ezo¦n§蝦夷¦えぞ¦名詞¦Ainu, Ezo, Emishi¦n
+Yose	寄席¦よせ¦名詞¦japanisches Brettlvarieté¦n§寄場¦よせば¦名詞¦Versammlungsort, japanisches B¦n
+Yumen	玉門¦ぎょくもん¦名詞¦prächtiges Tor, Vulva, Yümen¦n
+Yümen	玉門¦ぎょくもん¦名詞¦prächtiges Tor, Vulva, Yumen¦n
+Yebisu	恵比寿¦えびす¦名詞¦Ebisu, Gott des Reichtums, Ebi¦m
+Yedo	江戸¦えど¦名詞¦Edo¦n
+Yamadera	山寺¦やまでら¦名詞¦Risshaku-ji, Ryūshaku-ji, Temp¦m
+Yamame	山女¦やまめ¦名詞¦Oncorhynchus masou¦f
+Yamakawa	山川¦さんせん¦名詞¦Berge und Flüsse¦
+Yamanaka	山中¦さんちゅう¦名詞¦in den Bergen¦
+Yijing	周易¦しゅうえき¦名詞¦Orakel Weissagung, Wahrsagerei¦§易¦えき¦名詞¦Orakel, Weissagung, Wahrsagere¦n
+Yamabushi-Sekte	修験道¦しゅげんどう¦名詞¦Shugendō¦f
+Yaki・soba	焼きそば¦やきそば¦名詞¦¦n
+Yuki	雪¦ゆき¦名詞¦Schnee, Schneefall¦f
+Yeti	雪男¦ゆきおとこ¦名詞¦Schneemensch¦m§イエティ¦¦名詞¦¦m
+Yakuzaboss	組長¦くみちょう¦名詞¦Leiter, Anführer, Aufseher¦m
+Yamato-e	大和絵¦やまとえ¦名詞¦Yamato-Malerei¦n
+Yamato-Malerei	大和絵¦やまとえ¦名詞¦Yamato-e¦f
+Yamato-Zeit	大和時代¦やまとじだい¦名詞¦¦f
+Yu・dōfu	湯豆腐¦ゆどうふ¦名詞¦¦n
+Yatsuhashi-senbei	八つ橋¦やつはし¦名詞¦Steg aus im Zigzag verlaufende¦n
+Yatsuhashi-ori	八つ橋¦やつはし¦名詞¦Steg aus im Zigzag verlaufende¦m
+Yachiyo	八千代¦やちよ¦名詞¦achttausend Jahre, sehr viele ¦n
+Yuri	百合¦ゆり¦名詞¦Lilie, Lilium¦f
+Yokohama	浜¦はま¦名詞¦Hama, Strand, eingekreister un¦§横浜¦よこはま¦名詞¦¦n
+Yakuza	暴力団¦ぼうりょくだん¦名詞¦Gangsterbande, kriminelle Vere¦f§暴力団員¦ぼうりょくだんいん¦名詞¦Gangster¦m§やくざ者¦やくざもの¦名詞¦Spieler, Krimineller¦m§マル暴¦マルぼう¦名詞¦Gangsterbande, Abteilung für o¦f
+Yakṣa	夜叉¦やしゃ¦名詞¦¦m
+Yagyū	野牛¦やぎゅう¦名詞¦Wildrind, Büffel, Bison¦
+Yayoi	弥生¦やよい¦名詞¦Lenzmonat, dritter Monat¦n
+Yayoi-Zeit	弥生時代¦やよいじだい¦名詞¦¦f
+Yakushi nyorai	薬師¦やくし¦名詞¦Bhaisajyaguru, Buddha der Heil¦m
+Yōryū-Seidenkrepp	柳¦やなぎ¦名詞¦Weide, Yanagi, Weide¦m
+Yanagi	柳¦やなぎ¦名詞¦Weide, Yōryū-Seidenkrepp, Weid¦
+Yanagawa-nabe	柳川鍋¦やながわなべ¦名詞¦¦f
+Yūhikaku	有斐閣¦ゆうひかく¦名詞¦¦
+Yū	夕べ¦ゆうべ¦動詞¦gestern Abend, letzte Nacht, A¦m
+Yangzi Jiang	揚子江¦ようすこう¦名詞¦Chang Jiang, Jangtse, Jangtsek¦m
+Yōgen	用言¦ようげん¦名詞¦flektierbare Wortarten¦n
+Yōkan	羊羹¦ようかん¦名詞¦¦n
+Yama	閻魔天¦えんまてん¦名詞¦¦m§閻魔¦えんま¦名詞¦Enma, der König der Hölle, Kön¦m§閻魔大王¦えんまだいおう¦名詞¦Yama-raja, König der Hölle, Kö¦m§閻王¦えんおう¦名詞¦Yama-raja, König der Hölle, Kö¦m
+Yin-Yang-Meister	陰陽師¦おんみょうじ¦名詞¦¦m§陰陽¦いんよう¦名詞¦Yin und Yang, Positives und Ne¦m
+Yoshiwara	北国¦きたぐに¦名詞¦Nordland, nördliches Land, Geb¦n
+Yorozu	万¦まん¦¦alles, alle Sachen, zehntausen¦
+Yukata	浴衣¦ゆかた¦名詞¦Baumwoll-Sommerkimono¦m§湯文字¦ゆもじ¦名詞¦Lendentuch¦m
+Yamato Japan	大和¦やまと¦名詞¦historische Kernlandschaft Jap¦n
+Yamato	大和¦やまと¦名詞¦Yamato Japan, historische Kern¦n§大和の国¦やまとのくに¦名詞¦¦n§秋津島¦あきつしま¦名詞¦Japan¦n§大和島根¦やまとしまね¦名詞¦Japan¦
+Yaki・tori	焼き鳥¦やきとり¦名詞¦¦n
+Yakiniku	焼肉¦やきにく¦名詞¦gebratenes Fleisch¦n
+Yuzu	柚子¦ゆず¦名詞¦japanische Zitrone, Citrus jun¦f
+Yang	陽¦よう¦名詞¦Positives¦n
+Yomi-no-kuni	黄泉の国¦よみのくに¦名詞¦Totenreich, Reich der Nacht, H¦n
+Yori・kiri	寄り切り¦よりきり¦名詞¦¦n
+Yabu	藪¦やぶ¦名詞¦Busch, Gebüsch, Kurpfuscher¦
+Yamazato	山里¦やまざと¦名詞¦Bergdorf, Gebirgsdorf¦
+Yae	八重¦やえ¦名詞¦achtfach, etw. Achtfaches¦f
+y-Achse	縦軸¦たてじく¦名詞¦Ordinatenachse, Längsachse¦f
+Yata-no-kagami	賢所¦かしこどころ¦名詞¦Ort im Schrein oder Kaiserpala¦m§八咫鏡¦やたのかがみ¦名詞¦Yata・no・kagami, der kaiserlich¦m
+Yūzen-Färbung	友禅染¦ゆうぜんぞめ¦名詞¦¦f§友禅¦ゆうぜん¦名詞¦Yūzen¦f
+Yama・bito	山人¦やまびと¦名詞¦in Bergabgeschiedenheit lebend¦n
+Yamamoto	山元¦やまもと¦名詞¦Bergfuß, Besitzer eines Berges¦
+Yamabuki-Wappen	山吹¦やまぶき¦名詞¦Kerrie, Goldröschen, Kerria ja¦n
+Yamagata	山形¦やまがた¦名詞¦Bergform, Winkelform, Winkel¦n
+Yamanba	山姥¦やまうば¦名詞¦Berghexe, Berghexe, weibliches¦
+Yama・arashi	山嵐¦やまあらし¦名詞¦Gebirgssturm, Fallwind¦n
+Yamaji	山路¦やまじ¦名詞¦Gebirgsweg, Bergweg, Bergstraß¦
+Yakko・dōfu	奴豆腐¦やっこどうふ¦名詞¦¦n
+Yotsume-Wappen	四つ目¦よつめ¦名詞¦vier Augen, etw. Vieräugiges, ¦n
+Yotsuzumō	四つ相撲¦よつずもう¦名詞¦Sumō, bei dem sich beide Ringe¦n
+Yuba	湯葉¦ゆば¦名詞¦Speise aus der abgehobenen Hau¦n
+Yorimi	寄り身¦よりみ¦名詞¦Schieben des Gegners während m¦n
+Yori・taoshi	寄り倒し¦よりたおし¦名詞¦¦n
+Yose・nabe	寄せ鍋¦よせなべ¦名詞¦Eintopf, Eintopfgericht¦f
+Yamato・ni	大和煮¦やまとに¦名詞¦¦n
+Yōrō	養老¦ようろう¦名詞¦Altenpflege, Freundlichkeit ge¦n
+Yōgaku	洋学¦ようがく¦名詞¦europäische Wissenschaften¦f
+Yakushi・nyorai	薬師如来¦やくしにょらい¦名詞¦Bhaiṣajyaguru, Buddha der Heil¦m
+Yaseuma	痩せ馬¦やせうま¦名詞¦alter Klepper, Schindmähre, Kr¦n
+Yulan-Magnolie	白木蓮¦はくもくれん¦名詞¦Magnolia heptapeta¦f
+Yoshino-Kirsche	染井吉野¦そめいよしの¦名詞¦Prunus yedoensis¦f
+Yūhitsu	右筆¦ゆうひつ¦名詞¦Schreiber, Sekretär¦m
+Yokozuna werden	綱を張る¦つなをはる¦表現¦eine Schnur spannen¦
+Ymir	ユミル¦¦名詞¦¦m
+Yamato-Volk	大和民族¦やまとみんぞく¦名詞¦¦n
+Yen-Anleihe	サムライ債¦サムライさい¦名詞¦Samurai-Bond¦f
+Yuan	人民元¦じんみんげん¦名詞¦Renminbi CNY RMB, Yüan¦m§元¦げん¦名詞¦Unbekannte, Element, Kopf¦m
+Yüan	人民元¦じんみんげん¦名詞¦Renminbi CNY RMB, Yuan¦m
+Yen-Auslandsanleihe	円建て外債¦えんだてがいさい¦名詞¦¦f
+Yama-raja	閻魔大王¦えんまだいおう¦名詞¦Yama, König der Hölle, König d¦m§閻王¦えんおう¦名詞¦Yama, König der Hölle, König d¦m§閻魔王¦えんまおう¦名詞¦Yama, König der Hölle, König d¦m
+Yaoi	やおい¦¦名詞¦Manga, das die Liebe zwischen ¦n
+Yotsumi	四つ身¦よつみ¦名詞¦Stellung im Sumō¦n
+Yutori-Erziehung	ゆとり教育¦ゆとりきょういく¦表現¦Erziehung des geistigen Freira¦f
+Yorishiro	依代¦よりしろ¦名詞¦¦n
+Yucca	糸蘭¦いとらん¦名詞¦Palmlilie, Yucca filamentosa L¦f§ユッカ¦¦名詞¦Palmlilie¦f
+Yamatai-koku	邪馬台国¦やまたいこく¦名詞¦¦n
+Yōwa	養和¦ようわ¦名詞¦¦n
+Yi-Dynastie	李氏朝鮮¦りしちょうせん¦名詞¦Joseon-Dynastie, Choson-Dynast¦f§李朝¦りちょう¦名詞¦Choson-Dynastie, Lý-Dynastie¦f
+Yosakoi	よさこい¦¦名詞¦¦
+Yasukuni-Schrein	靖国¦やすくに¦名詞¦¦m§靖国神社¦やすくにじんじゃ¦名詞¦¦m
+Yoshitsune senbon・zakura	義経千本桜¦よしつねせんぼんざくら¦名詞¦Tausend Kirschblüten des Yoshi¦
+YouTube	ようつべ¦¦名詞¦¦
+Yukichi	諭吉¦ゆきち¦名詞¦10.000 Yen-Schein¦m
+Yuan-Dynastie	元朝¦げんちょう¦名詞¦Yüan-Dynastie (1271, 79–1368)¦f§元¦げん¦名詞¦Unbekannte, Element, Yuan¦f
+Yüan-Dynastie (1271	元朝¦げんちょう¦名詞¦Yuan-Dynastie, 79–1368)¦f§元¦げん¦名詞¦Unbekannte, Element, Yuan¦f
+Yak	ヤク¦¦名詞¦Jak, Bos grunniens¦m
+Ypsilon	Υ¦ウプシロン¦名詞¦¦n
+Yama・hen	山偏¦やまへん¦名詞¦Berg-Radikal¦n
+Yumi・hen	弓偏¦ゆみへん¦名詞¦Bogenradikal¦n
+Yuishiki-shū	唯識¦ゆいしき¦名詞¦Nur-Bewusstsein¦f
+Yukhoe	ユッケ¦¦名詞¦¦n
+Yperit	イペリット¦¦名詞¦Senfgas¦n
+Yoshino-Zeit	吉野時代¦よしのじだい¦名詞¦Zeit der nördlichen und der sü¦f
+Yaku-Zeder	屋久杉¦やくすぎ¦名詞¦¦f
+Yellowcake	イエローケーキ¦¦名詞¦¦n
+Yahoo nutzen	ヤフる¦¦動詞¦¦
+Ya	雅¦が¦名詞¦Eleganz, Geschmack, Festode¦n
+Yanzi Jiang	江¦こう¦名詞¦Chang Jiang, Jangtsekiang¦m
+Yōrō・ritsuryō	養老律令¦ようろうりつりょう¦名詞¦¦
+Yata・no・kagami	八咫鏡¦やたのかがみ¦名詞¦der kaiserliche Spiegel, Yata-¦m
+Yahiro	八尋¦やひろ¦名詞¦¦
+Yama・haze	山櫨¦やまはぜ¦名詞¦¦f
+Yaku・man	役満¦やくまん¦名詞¦Yaku・mangan¦n
+Yaku・mangan	役満¦やくまん¦名詞¦Yaku・man¦n
+Yusura・ume	梅桃¦ゆすらうめ¦名詞¦Prunus tomentosa Thunb¦f
+Yome・ga・kasa	嫁が笠¦よめがかさ¦名詞¦Cellana toreuma¦§嫁が笠貝¦よめがかさがい¦名詞¦Cellana toreuma¦
+Yellow Jack	縞鰺¦しまあじ¦名詞¦Caranx delicatissimus¦m
+Yangban	両班¦ヤンバン¦名詞¦¦
+Yard-Pfund-System	ヤードポンド法¦ヤードポンドほう¦名詞¦¦n
+Yamanashi	山梨¦やまなし¦名詞¦wilde Birne¦n
+Yagiantenne	八木アンテナ¦やぎアンテナ¦名詞¦¦f
+Yugake	弓懸け¦ゆがけ¦名詞¦Lederhandschuh fürs Bogenschie¦m
+Yayoi-Töpferei	弥生土器¦やよいどき¦名詞¦Yayoi-Keramik¦f
+Yayoi-Keramik	弥生土器¦やよいどき¦名詞¦Yayoi-Töpferei¦f
+Yellow Cab	イエローキャブ¦¦名詞¦Taxi¦n
+Yokkaichi-Asthma	四日市ぜんそく¦よっかいちぜんそく¦名詞¦¦n
+Youngplan	ヤング案¦ヤングあん¦名詞¦¦m
+Yohimbin	ヨヒンビン¦¦名詞¦¦n
+Young’scher Modul	ヤング率¦ヤングりつ¦名詞¦¦m
+Yakuzen	薬膳¦やくぜん¦名詞¦medizinisches Mahl¦n
+Yūzen	友禅¦ゆうぜん¦名詞¦Yūzen-Färbung¦m
+Yudate	湯立て¦ゆだて¦名詞¦¦n
+Yomihon	読本¦よみほん¦名詞¦Buch zum Lesen¦n
+Yogācāra	唯識派¦ゆいしきは¦名詞¦¦f
+Yubeshi	柚餅子¦ゆべし¦名詞¦¦n
+Yoania japonica	鍾馗蘭¦しょうきらん¦名詞¦Shōki-Orchidee¦
+Yokobori	横堀¦よこぼり¦名詞¦¦
+Yūgagiku	柚香菊¦ゆうがぎく¦名詞¦Kalimeris pinnatifida¦f
+Yongle-Münze	永楽銭¦えいらくせん¦名詞¦¦f
+Yamen	衙門¦がもん¦名詞¦Amt, Behörde¦m
+Yahagi	矢作¦やはぎ¦名詞¦¦
+Yorkshirepudding	ヨークシャープディング¦¦名詞¦¦n
+Yamashita	山下¦さんか¦名詞¦¦
